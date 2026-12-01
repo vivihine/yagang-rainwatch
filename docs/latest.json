@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-02T05:00",
+  "run_time": "2026-12-02T06:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -260,14 +260,14 @@
         },
         {
           "hours": 72,
-          "mm": 0.0,
+          "mm": 0.1,
           "level": "无雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "白坭墟",
-            "mm": 0.1
+            "mm": 0.2
           }
         },
         {
@@ -568,7 +568,7 @@
       },
       "rolling": {
         "24": 0.0,
-        "72": 0.1,
+        "72": 0.2,
         "120": 2.2
       }
     },
@@ -676,14 +676,10 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-02T05:00",
+    "fetched_at": "2026-12-02T06:00",
     "errors": [],
     "districts": {
       "从化": {
-        "2026-12-01": {
-          "text": "多云",
-          "level": "无雨"
-        },
         "2026-12-02": {
           "text": "多云",
           "level": "无雨"
@@ -706,6 +702,10 @@
         },
         "2026-12-07": {
           "text": "多云转小雨",
+          "level": "小雨"
+        },
+        "2026-12-08": {
+          "text": "小雨",
           "level": "小雨"
         }
       },
@@ -740,10 +740,6 @@
         }
       },
       "白云": {
-        "2026-12-01": {
-          "text": "多云",
-          "level": "无雨"
-        },
         "2026-12-02": {
           "text": "多云",
           "level": "无雨"
@@ -767,6 +763,10 @@
         "2026-12-07": {
           "text": "多云转小雨",
           "level": "小雨"
+        },
+        "2026-12-08": {
+          "text": "小雨",
+          "level": "小雨"
         }
       }
     }
@@ -776,7 +776,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-02T05:00",
+      "fetched_at": "2026-12-02T06:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -784,7 +784,7 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-02T05:00",
+      "fetched_at": "2026-12-02T06:00",
       "errors": []
     }
   },
