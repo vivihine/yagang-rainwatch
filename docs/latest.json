@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-03T18:00",
+  "run_time": "2026-12-03T19:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -272,14 +272,14 @@
         },
         {
           "hours": 120,
-          "mm": 13.5,
+          "mm": 14.0,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "白坭墟",
-            "mm": 19.3
+            "mm": 19.9
           }
         }
       ],
@@ -411,19 +411,19 @@
           "concern": "无",
           "max_point": {
             "name": "李溪坝",
-            "mm": 2.6
+            "mm": 2.7
           }
         },
         {
           "hours": 120,
-          "mm": 9.3,
+          "mm": 9.6,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "白云河口",
-            "mm": 10.3
+            "mm": 10.6
           }
         }
       ],
@@ -544,7 +544,7 @@
       "rolling": {
         "24": 0.0,
         "72": 2.5,
-        "120": 10.3
+        "120": 10.6
       }
     },
     "HD-02": {
@@ -569,7 +569,7 @@
       "rolling": {
         "24": 0.0,
         "72": 3.4,
-        "120": 19.3
+        "120": 19.9
       }
     },
     "HD-03": {
@@ -594,7 +594,7 @@
       "rolling": {
         "24": 0.0,
         "72": 3.4,
-        "120": 11.0
+        "120": 11.4
       }
     },
     "BY-01": {
@@ -618,8 +618,8 @@
       },
       "rolling": {
         "24": 0.0,
-        "72": 2.6,
-        "120": 7.4
+        "72": 2.7,
+        "120": 7.5
       }
     },
     "BY-02": {
@@ -644,7 +644,7 @@
       "rolling": {
         "24": 0.0,
         "72": 2.5,
-        "120": 10.3
+        "120": 10.6
       }
     },
     "BY-03": {
@@ -669,14 +669,14 @@
       "rolling": {
         "24": 0.0,
         "72": 2.5,
-        "120": 10.3
+        "120": 10.6
       }
     }
   },
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-03T18:00",
+    "fetched_at": "2026-12-03T19:00",
     "errors": [],
     "districts": {
       "从化": {
@@ -776,7 +776,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-03T18:00",
+      "fetched_at": "2026-12-03T19:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -784,7 +784,7 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-03T18:00",
+      "fetched_at": "2026-12-03T19:00",
       "errors": []
     }
   },
