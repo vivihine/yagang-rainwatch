@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-04T23:29",
+  "run_time": "2026-12-05T00:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -116,14 +116,14 @@
         },
         {
           "hours": 72,
-          "mm": 13.2,
+          "mm": 13.4,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "从化城区",
-            "mm": 14.6
+            "mm": 15.3
           }
         },
         {
@@ -468,7 +468,7 @@
       },
       "rolling": {
         "24": 2.0,
-        "72": 11.1,
+        "72": 11.0,
         "120": 23.4
       }
     },
@@ -518,7 +518,7 @@
       },
       "rolling": {
         "24": 2.0,
-        "72": 14.6,
+        "72": 15.3,
         "120": 27.4
       }
     },
@@ -676,7 +676,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-04T23:29",
+    "fetched_at": "2026-12-05T00:00",
     "errors": [],
     "districts": {
       "从化": {
@@ -784,7 +784,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-04T23:29",
+      "fetched_at": "2026-12-05T00:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -792,7 +792,7 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-04T23:29",
+      "fetched_at": "2026-12-05T00:00",
       "errors": []
     }
   },
