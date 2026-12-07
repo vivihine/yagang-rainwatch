@@ -106,3 +106,4 @@
 2026-12-07T08:00,daily,daily_report,,,定时日报,ok
 2026-12-07T19:00,daily,daily_report,,,定时日报,ok
 2026-12-08T00:00,event,upgrade,从化,中雨,从化 未来24h预报等级升级为中雨（10.0mm）,ok
+2026-12-08T06:00,event,official,白云,中雨,中国天气网官方预报：白云 12-08 中雨（主源 14.7mm）,ok
