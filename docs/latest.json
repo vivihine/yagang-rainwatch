@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-07T17:00",
+  "run_time": "2026-12-07T18:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -31,8 +31,8 @@
             "mm": 13.2,
             "level": "中雨"
           },
-          "peer_mm": 29.7,
-          "agreement": "分歧",
+          "peer_mm": 18.8,
+          "agreement": "一致",
           "official_level": "小雨",
           "official_text": "雷阵雨"
         },
@@ -47,7 +47,7 @@
             "mm": 3.3,
             "level": "小雨"
           },
-          "peer_mm": 5.8,
+          "peer_mm": 0.2,
           "agreement": "一致",
           "official_level": "小雨",
           "official_text": "多云转小雨"
@@ -63,8 +63,8 @@
             "mm": 7.9,
             "level": "小雨"
           },
-          "peer_mm": 12.2,
-          "agreement": "接近",
+          "peer_mm": 0.7,
+          "agreement": "一致",
           "official_level": "小雨",
           "official_text": "小雨"
         },
@@ -79,8 +79,8 @@
             "mm": 6.0,
             "level": "小雨"
           },
-          "peer_mm": 14.1,
-          "agreement": "接近",
+          "peer_mm": 1.0,
+          "agreement": "一致",
           "official_level": "中雨",
           "official_text": "中雨转小雨"
         },
@@ -95,8 +95,8 @@
             "mm": 11.5,
             "level": "中雨"
           },
-          "peer_mm": 2.6,
-          "agreement": "接近",
+          "peer_mm": 0.0,
+          "agreement": "分歧",
           "official_level": "小雨",
           "official_text": "小雨"
         }
@@ -104,38 +104,38 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 11.8,
+          "mm": 11.1,
           "level": "中雨",
           "level_kind": "24h累计",
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
             "name": "流溪河山庄",
-            "mm": 13.1
+            "mm": 12.4
           }
         },
         {
           "hours": 72,
-          "mm": 24.6,
+          "mm": 23.3,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
             "name": "太平场镇",
-            "mm": 27.7
+            "mm": 26.4
           }
         },
         {
           "hours": 120,
-          "mm": 75.9,
+          "mm": 76.8,
           "level": "中雨",
           "level_kind": "日均强度",
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
             "name": "太平场镇",
-            "mm": 81.3
+            "mm": 80.6
           }
         }
       ],
@@ -150,8 +150,8 @@
           "mm": 13.2,
           "level": "中雨"
         },
-        "peer_mm": 29.7,
-        "agreement": "分歧",
+        "peer_mm": 18.8,
+        "agreement": "一致",
         "official_level": "小雨",
         "official_text": "雷阵雨"
       },
@@ -175,7 +175,7 @@
             "mm": 21.0,
             "level": "中雨"
           },
-          "peer_mm": 13.9,
+          "peer_mm": 10.0,
           "agreement": "一致",
           "official_level": "小雨",
           "official_text": "多云转雷阵雨"
@@ -191,7 +191,7 @@
             "mm": 3.9,
             "level": "小雨"
           },
-          "peer_mm": 3.2,
+          "peer_mm": 1.1,
           "agreement": "一致",
           "official_level": "小雨",
           "official_text": "多云转小雨"
@@ -207,7 +207,7 @@
             "mm": 7.7,
             "level": "小雨"
           },
-          "peer_mm": 7.1,
+          "peer_mm": 2.0,
           "agreement": "一致",
           "official_level": "小雨",
           "official_text": "小雨"
@@ -223,8 +223,8 @@
             "mm": 8.1,
             "level": "小雨"
           },
-          "peer_mm": 14.9,
-          "agreement": "接近",
+          "peer_mm": 5.0,
+          "agreement": "一致",
           "official_level": "中雨",
           "official_text": "中雨转小雨"
         },
@@ -239,7 +239,7 @@
             "mm": 12.7,
             "level": "中雨"
           },
-          "peer_mm": 3.9,
+          "peer_mm": 3.2,
           "agreement": "接近",
           "official_level": "小雨",
           "official_text": "小雨"
@@ -248,38 +248,38 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 11.2,
+          "mm": 11.6,
           "level": "中雨",
           "level_kind": "24h累计",
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
             "name": "大坳",
-            "mm": 11.9
+            "mm": 12.3
           }
         },
         {
           "hours": 72,
-          "mm": 31.8,
+          "mm": 31.1,
           "level": "中雨",
           "level_kind": "日均强度",
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
             "name": "花都城区",
-            "mm": 36.3
+            "mm": 35.5
           }
         },
         {
           "hours": 120,
-          "mm": 57.4,
+          "mm": 57.1,
           "level": "中雨",
           "level_kind": "日均强度",
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
             "name": "花都城区",
-            "mm": 58.0
+            "mm": 57.3
           }
         }
       ],
@@ -294,7 +294,7 @@
           "mm": 21.0,
           "level": "中雨"
         },
-        "peer_mm": 13.9,
+        "peer_mm": 10.0,
         "agreement": "一致",
         "official_level": "小雨",
         "official_text": "多云转雷阵雨"
@@ -319,8 +319,8 @@
             "mm": 15.1,
             "level": "中雨"
           },
-          "peer_mm": 13.0,
-          "agreement": "一致",
+          "peer_mm": 7.7,
+          "agreement": "接近",
           "official_level": "小雨",
           "official_text": "雷阵雨转多云"
         },
@@ -335,7 +335,7 @@
             "mm": 3.3,
             "level": "小雨"
           },
-          "peer_mm": 3.7,
+          "peer_mm": 1.0,
           "agreement": "一致",
           "official_level": "小雨",
           "official_text": "多云转小雨"
@@ -351,7 +351,7 @@
             "mm": 7.7,
             "level": "小雨"
           },
-          "peer_mm": 7.3,
+          "peer_mm": 1.5,
           "agreement": "一致",
           "official_level": "中雨",
           "official_text": "小雨转中雨"
@@ -367,8 +367,8 @@
             "mm": 6.0,
             "level": "小雨"
           },
-          "peer_mm": 14.1,
-          "agreement": "接近",
+          "peer_mm": 5.6,
+          "agreement": "一致",
           "official_level": "中雨",
           "official_text": "中雨转小雨"
         },
@@ -383,7 +383,7 @@
             "mm": 10.8,
             "level": "中雨"
           },
-          "peer_mm": 2.8,
+          "peer_mm": 2.4,
           "agreement": "一致",
           "official_level": "小雨",
           "official_text": "小雨"
@@ -392,38 +392,38 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 11.0,
+          "mm": 10.7,
           "level": "中雨",
           "level_kind": "24h累计",
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
             "name": "李溪坝",
-            "mm": 11.4
+            "mm": 10.9
           }
         },
         {
           "hours": 72,
-          "mm": 27.2,
+          "mm": 26.2,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
             "name": "李溪坝",
-            "mm": 29.1
+            "mm": 28.1
           }
         },
         {
           "hours": 120,
-          "mm": 57.6,
+          "mm": 57.1,
           "level": "中雨",
           "level_kind": "日均强度",
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
             "name": "李溪坝",
-            "mm": 58.0
+            "mm": 57.3
           }
         }
       ],
@@ -438,8 +438,8 @@
           "mm": 15.1,
           "level": "中雨"
         },
-        "peer_mm": 13.0,
-        "agreement": "一致",
+        "peer_mm": 7.7,
+        "agreement": "接近",
         "official_level": "小雨",
         "official_text": "雷阵雨转多云"
       },
@@ -467,9 +467,9 @@
         "2026-12-12": "小雨"
       },
       "rolling": {
-        "24": 13.1,
-        "72": 23.6,
-        "120": 77.8
+        "24": 12.4,
+        "72": 22.3,
+        "120": 79.1
       }
     },
     "CH-02": {
@@ -492,9 +492,9 @@
         "2026-12-12": "中雨"
       },
       "rolling": {
-        "24": 11.7,
-        "72": 27.7,
-        "120": 81.3
+        "24": 11.1,
+        "72": 26.4,
+        "120": 80.6
       }
     },
     "CH-03": {
@@ -517,9 +517,9 @@
         "2026-12-12": "中雨"
       },
       "rolling": {
-        "24": 10.6,
-        "72": 22.5,
-        "120": 68.7
+        "24": 9.9,
+        "72": 21.3,
+        "120": 70.7
       }
     },
     "HD-01": {
@@ -542,9 +542,9 @@
         "2026-12-12": "小雨"
       },
       "rolling": {
-        "24": 11.9,
-        "72": 26.2,
-        "120": 57.4
+        "24": 12.3,
+        "72": 25.3,
+        "120": 57.0
       }
     },
     "HD-02": {
@@ -567,9 +567,9 @@
         "2026-12-12": "中雨"
       },
       "rolling": {
-        "24": 11.1,
-        "72": 32.8,
-        "120": 56.8
+        "24": 11.4,
+        "72": 32.5,
+        "120": 57.0
       }
     },
     "HD-03": {
@@ -592,9 +592,9 @@
         "2026-12-12": "中雨"
       },
       "rolling": {
-        "24": 10.5,
-        "72": 36.3,
-        "120": 58.0
+        "24": 11.1,
+        "72": 35.5,
+        "120": 57.3
       }
     },
     "BY-01": {
@@ -617,9 +617,9 @@
         "2026-12-12": "中雨"
       },
       "rolling": {
-        "24": 11.4,
-        "72": 29.1,
-        "120": 58.0
+        "24": 10.9,
+        "72": 28.1,
+        "120": 57.3
       }
     },
     "BY-02": {
@@ -642,9 +642,9 @@
         "2026-12-12": "小雨"
       },
       "rolling": {
-        "24": 10.8,
-        "72": 26.2,
-        "120": 57.4
+        "24": 10.6,
+        "72": 25.3,
+        "120": 57.0
       }
     },
     "BY-03": {
@@ -667,21 +667,21 @@
         "2026-12-12": "小雨"
       },
       "rolling": {
-        "24": 10.8,
-        "72": 26.2,
-        "120": 57.4
+        "24": 10.6,
+        "72": 25.3,
+        "120": 57.0
       }
     }
   },
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-07T17:00",
+    "fetched_at": "2026-12-07T18:00",
     "errors": [],
     "districts": {
       "从化": {
         "2026-12-07": {
-          "text": "小雨转雷阵雨",
+          "text": "雷阵雨",
           "level": "小雨"
         },
         "2026-12-08": {
@@ -705,14 +705,14 @@
           "level": "小雨"
         },
         "2026-12-13": {
-          "text": "小雨",
-          "level": "小雨"
+          "text": "中雨转小雨",
+          "level": "中雨"
         }
       },
       "花都": {
         "2026-12-07": {
-          "text": "中雨转雷阵雨",
-          "level": "中雨"
+          "text": "雷阵雨",
+          "level": "小雨"
         },
         "2026-12-08": {
           "text": "多云转雷阵雨",
@@ -735,14 +735,14 @@
           "level": "小雨"
         },
         "2026-12-13": {
-          "text": "小雨转多云",
-          "level": "小雨"
+          "text": "中雨转小雨",
+          "level": "中雨"
         }
       },
       "白云": {
         "2026-12-07": {
-          "text": "中雨转多云",
-          "level": "中雨"
+          "text": "多云",
+          "level": "无雨"
         },
         "2026-12-08": {
           "text": "雷阵雨转多云",
@@ -765,8 +765,8 @@
           "level": "小雨"
         },
         "2026-12-13": {
-          "text": "小雨转多云",
-          "level": "小雨"
+          "text": "中雨转小雨",
+          "level": "中雨"
         }
       }
     }
@@ -834,7 +834,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-07T17:00",
+      "fetched_at": "2026-12-07T18:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -842,7 +842,7 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-07T17:00",
+      "fetched_at": "2026-12-07T18:00",
       "errors": []
     }
   },
@@ -850,8 +850,8 @@
     "status": "partial",
     "summary": "两源分歧 1/15 天，建议谨慎使用",
     "counts": {
-      "一致": 8,
-      "接近": 6,
+      "一致": 12,
+      "接近": 2,
       "分歧": 1,
       "无对比": 0
     }
