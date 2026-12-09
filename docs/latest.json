@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-09T23:24",
+  "run_time": "2026-12-10T00:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -116,26 +116,26 @@
         },
         {
           "hours": 72,
-          "mm": 49.7,
+          "mm": 49.5,
           "level": "中雨",
           "level_kind": "日均强度",
           "max_daily_level": "大雨",
           "concern": "显著",
           "max_point": {
             "name": "流溪河山庄",
-            "mm": 50.6
+            "mm": 50.3
           }
         },
         {
           "hours": 120,
-          "mm": 52.5,
+          "mm": 52.4,
           "level": "中雨",
           "level_kind": "日均强度",
           "max_daily_level": "大雨",
           "concern": "显著",
           "max_point": {
             "name": "流溪河山庄",
-            "mm": 53.1
+            "mm": 53.0
           }
         }
       ],
@@ -321,8 +321,8 @@
           },
           "peer_mm": 6.4,
           "agreement": "一致",
-          "official_level": "小雨",
-          "official_text": "雷阵雨"
+          "official_level": null,
+          "official_text": null
         },
         {
           "date": "2026-12-11",
@@ -337,8 +337,8 @@
           },
           "peer_mm": 47.7,
           "agreement": "分歧",
-          "official_level": "中雨",
-          "official_text": "中雨转雷阵雨"
+          "official_level": null,
+          "official_text": null
         },
         {
           "date": "2026-12-12",
@@ -353,8 +353,8 @@
           },
           "peer_mm": 2.7,
           "agreement": "一致",
-          "official_level": "小雨",
-          "official_text": "雷阵雨转多云"
+          "official_level": null,
+          "official_text": null
         },
         {
           "date": "2026-12-13",
@@ -369,8 +369,8 @@
           },
           "peer_mm": 3.6,
           "agreement": "一致",
-          "official_level": "小雨",
-          "official_text": "小雨"
+          "official_level": null,
+          "official_text": null
         },
         {
           "date": "2026-12-14",
@@ -385,8 +385,8 @@
           },
           "peer_mm": 0.0,
           "agreement": "一致",
-          "official_level": "无雨",
-          "official_text": "多云"
+          "official_level": null,
+          "official_text": null
         }
       ],
       "rolling": [
@@ -440,8 +440,8 @@
         },
         "peer_mm": 47.7,
         "agreement": "分歧",
-        "official_level": "中雨",
-        "official_text": "中雨转雷阵雨"
+        "official_level": null,
+        "official_text": null
       },
       "overall_concern": "关注"
     }
@@ -468,8 +468,8 @@
       },
       "rolling": {
         "24": 0.0,
-        "72": 50.6,
-        "120": 53.1
+        "72": 50.3,
+        "120": 53.0
       }
     },
     "CH-02": {
@@ -493,8 +493,8 @@
       },
       "rolling": {
         "24": 0.0,
-        "72": 49.7,
-        "120": 52.1
+        "72": 49.5,
+        "120": 52.0
       }
     },
     "CH-03": {
@@ -518,8 +518,8 @@
       },
       "rolling": {
         "24": 0.0,
-        "72": 48.9,
-        "120": 52.2
+        "72": 48.6,
+        "120": 52.1
       }
     },
     "HD-01": {
@@ -676,8 +676,10 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-09T23:24",
-    "errors": [],
+    "fetched_at": "2026-12-10T00:00",
+    "errors": [
+      "白云: <urlopen error _ssl.c:994: The handshake operation timed out>"
+    ],
     "districts": {
       "从化": {
         "2026-12-09": {
@@ -738,36 +740,6 @@
           "text": "多云转小雨",
           "level": "小雨"
         }
-      },
-      "白云": {
-        "2026-12-09": {
-          "text": "雷阵雨",
-          "level": "小雨"
-        },
-        "2026-12-10": {
-          "text": "雷阵雨",
-          "level": "小雨"
-        },
-        "2026-12-11": {
-          "text": "中雨转雷阵雨",
-          "level": "中雨"
-        },
-        "2026-12-12": {
-          "text": "雷阵雨转多云",
-          "level": "小雨"
-        },
-        "2026-12-13": {
-          "text": "小雨",
-          "level": "小雨"
-        },
-        "2026-12-14": {
-          "text": "多云",
-          "level": "无雨"
-        },
-        "2026-12-15": {
-          "text": "多云",
-          "level": "无雨"
-        }
       }
     }
   },
@@ -785,20 +757,13 @@
       "level": "大雨",
       "text": "大雨转雷阵雨",
       "primary_mm": 28.8
-    },
-    {
-      "district": "白云",
-      "date": "2026-12-11",
-      "level": "中雨",
-      "text": "中雨转雷阵雨",
-      "primary_mm": 24.3
     }
   ],
   "official_divergence": [],
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-09T23:24",
+      "fetched_at": "2026-12-10T00:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -806,7 +771,7 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-09T23:24",
+      "fetched_at": "2026-12-10T00:00",
       "errors": []
     }
   },
