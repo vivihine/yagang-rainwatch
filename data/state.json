@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-09T12:00",
+  "last_run": "2026-12-09T13:00",
   "daily_reports": {
     "2026-12-02": {
       "08": "2026-12-02T08:00",
@@ -112,7 +112,7 @@
   ],
   "prev": {
     "从化": {
-      "rolling24_mm": 0.6,
+      "rolling24_mm": 0.5,
       "rolling24_level": "小雨",
       "day1_mm": 5.3,
       "day1_level": "小雨",
@@ -126,7 +126,7 @@
       "official_level": "大雨"
     },
     "白云": {
-      "rolling24_mm": 1.1,
+      "rolling24_mm": 0.8,
       "rolling24_level": "小雨",
       "day1_mm": 4.1,
       "day1_level": "小雨",
