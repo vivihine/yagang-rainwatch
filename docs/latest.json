@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-12T15:00",
+  "run_time": "2026-12-12T16:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -248,7 +248,7 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 5.3,
+          "mm": 5.4,
           "level": "小雨",
           "level_kind": "24h累计",
           "max_daily_level": "小雨",
@@ -260,7 +260,7 @@
         },
         {
           "hours": 72,
-          "mm": 10.0,
+          "mm": 10.1,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
@@ -392,14 +392,14 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 7.2,
+          "mm": 7.4,
           "level": "小雨",
           "level_kind": "24h累计",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "白云河口",
-            "mm": 7.7
+            "mm": 8.0
           }
         },
         {
@@ -567,8 +567,8 @@
         "2026-12-17": "小雨"
       },
       "rolling": {
-        "24": 3.9,
-        "72": 7.4,
+        "24": 4.0,
+        "72": 7.6,
         "120": 12.3
       }
     },
@@ -592,7 +592,7 @@
         "2026-12-17": "小雨"
       },
       "rolling": {
-        "24": 4.9,
+        "24": 5.0,
         "72": 11.2,
         "120": 12.6
       }
@@ -642,7 +642,7 @@
         "2026-12-17": "小雨"
       },
       "rolling": {
-        "24": 7.7,
+        "24": 8.0,
         "72": 12.6,
         "120": 16.1
       }
@@ -667,7 +667,7 @@
         "2026-12-17": "小雨"
       },
       "rolling": {
-        "24": 7.7,
+        "24": 8.0,
         "72": 12.6,
         "120": 16.1
       }
@@ -676,7 +676,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-12T15:00",
+    "fetched_at": "2026-12-12T16:00",
     "errors": [],
     "districts": {
       "从化": {
@@ -792,7 +792,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-12T15:00",
+      "fetched_at": "2026-12-12T16:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -800,7 +800,7 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-12T15:00",
+      "fetched_at": "2026-12-12T16:00",
       "errors": []
     }
   },
