@@ -841,3 +841,4 @@
 {"ts": "2026-12-13T05:00", "status": "ok", "push_kind": "none", "source_errors": {"openmeteo": 0, "qweather": 0, "chinawx": 0}}
 {"ts": "2026-12-13T06:00", "status": "ok", "push_kind": "none", "source_errors": {"openmeteo": 0, "qweather": 0, "chinawx": 0}}
 {"ts": "2026-12-13T06:40", "status": "ok", "push_kind": "none", "source_errors": {"openmeteo": 0, "qweather": 0, "chinawx": 0}}
+{"ts": "2026-12-13T07:02", "status": "failed", "push_kind": "none", "source_errors": {}}
