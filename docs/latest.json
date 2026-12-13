@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-13T15:00",
+  "run_time": "2026-12-13T16:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -128,14 +128,14 @@
         },
         {
           "hours": 120,
-          "mm": 9.3,
+          "mm": 9.5,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "太平场镇",
-            "mm": 11.6
+            "mm": 11.8
           }
         }
       ],
@@ -272,13 +272,13 @@
         },
         {
           "hours": 120,
-          "mm": 8.2,
+          "mm": 8.3,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
-            "name": "花都城区",
+            "name": "白坭墟",
             "mm": 9.1
           }
         }
@@ -423,7 +423,7 @@
           "concern": "无",
           "max_point": {
             "name": "李溪坝",
-            "mm": 9.5
+            "mm": 9.6
           }
         }
       ],
@@ -469,7 +469,7 @@
       "rolling": {
         "24": 0.0,
         "72": 0.0,
-        "120": 6.5
+        "120": 6.6
       }
     },
     "CH-02": {
@@ -494,7 +494,7 @@
       "rolling": {
         "24": 0.0,
         "72": 0.0,
-        "120": 11.6
+        "120": 11.8
       }
     },
     "CH-03": {
@@ -519,7 +519,7 @@
       "rolling": {
         "24": 0.0,
         "72": 0.0,
-        "120": 9.7
+        "120": 10.0
       }
     },
     "HD-01": {
@@ -569,7 +569,7 @@
       "rolling": {
         "24": 0.0,
         "72": 0.4,
-        "120": 9.0
+        "120": 9.1
       }
     },
     "HD-03": {
@@ -619,7 +619,7 @@
       "rolling": {
         "24": 0.0,
         "72": 0.1,
-        "120": 9.5
+        "120": 9.6
       }
     },
     "BY-02": {
@@ -676,7 +676,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-13T15:00",
+    "fetched_at": "2026-12-13T16:00",
     "errors": [],
     "districts": {
       "从化": {
@@ -820,7 +820,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-13T15:00",
+      "fetched_at": "2026-12-13T16:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -828,7 +828,7 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-13T15:00",
+      "fetched_at": "2026-12-13T16:00",
       "errors": []
     }
   },
