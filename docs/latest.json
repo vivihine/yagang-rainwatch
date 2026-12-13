@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-13T12:00",
+  "run_time": "2026-12-13T13:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -104,19 +104,19 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 0.3,
+          "mm": 0.2,
           "level": "小雨",
           "level_kind": "24h累计",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "太平场镇",
-            "mm": 0.4
+            "mm": 0.3
           }
         },
         {
           "hours": 72,
-          "mm": 0.5,
+          "mm": 0.4,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
@@ -128,14 +128,14 @@
         },
         {
           "hours": 120,
-          "mm": 6.1,
+          "mm": 6.3,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "从化城区",
-            "mm": 7.0
+            "mm": 7.1
           }
         }
       ],
@@ -248,13 +248,13 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 0.1,
-          "level": "小雨",
+          "mm": 0.0,
+          "level": "无雨",
           "level_kind": "24h累计",
-          "max_daily_level": "小雨",
+          "max_daily_level": "无雨",
           "concern": "无",
           "max_point": {
-            "name": "大坳",
+            "name": "花都城区",
             "mm": 0.1
           }
         },
@@ -267,7 +267,7 @@
           "concern": "无",
           "max_point": {
             "name": "白坭墟",
-            "mm": 0.8
+            "mm": 0.7
           }
         },
         {
@@ -399,7 +399,7 @@
           "concern": "无",
           "max_point": {
             "name": "李溪坝",
-            "mm": 0.3
+            "mm": 0.2
           }
         },
         {
@@ -411,7 +411,7 @@
           "concern": "无",
           "max_point": {
             "name": "李溪坝",
-            "mm": 0.6
+            "mm": 0.5
           }
         },
         {
@@ -469,7 +469,7 @@
       "rolling": {
         "24": 0.2,
         "72": 0.4,
-        "120": 5.3
+        "120": 5.6
       }
     },
     "CH-02": {
@@ -492,7 +492,7 @@
         "2026-12-18": "小雨"
       },
       "rolling": {
-        "24": 0.4,
+        "24": 0.3,
         "72": 0.6,
         "120": 6.1
       }
@@ -517,9 +517,9 @@
         "2026-12-18": "小雨"
       },
       "rolling": {
-        "24": 0.2,
-        "72": 0.4,
-        "120": 7.0
+        "24": 0.1,
+        "72": 0.3,
+        "120": 7.1
       }
     },
     "HD-01": {
@@ -543,7 +543,7 @@
       },
       "rolling": {
         "24": 0.1,
-        "72": 0.3,
+        "72": 0.4,
         "120": 3.3
       }
     },
@@ -568,7 +568,7 @@
       },
       "rolling": {
         "24": 0.0,
-        "72": 0.8,
+        "72": 0.7,
         "120": 8.0
       }
     },
@@ -617,8 +617,8 @@
         "2026-12-18": "小雨"
       },
       "rolling": {
-        "24": 0.3,
-        "72": 0.6,
+        "24": 0.2,
+        "72": 0.5,
         "120": 4.4
       }
     },
@@ -676,7 +676,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-13T12:00",
+    "fetched_at": "2026-12-13T13:00",
     "errors": [],
     "districts": {
       "从化": {
@@ -820,7 +820,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-13T12:00",
+      "fetched_at": "2026-12-13T13:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -828,7 +828,7 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-13T12:00",
+      "fetched_at": "2026-12-13T13:00",
       "errors": []
     }
   },
