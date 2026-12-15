@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-16T06:00",
+  "run_time": "2026-12-16T06:34",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -321,8 +321,8 @@
           },
           "peer_mm": 4.6,
           "agreement": "一致",
-          "official_level": "中雨",
-          "official_text": "小雨转中雨"
+          "official_level": "小雨",
+          "official_text": "小雨"
         },
         {
           "date": "2026-12-17",
@@ -676,7 +676,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-16T06:00",
+    "fetched_at": "2026-12-16T06:34",
     "errors": [],
     "districts": {
       "从化": {
@@ -740,13 +740,9 @@
         }
       },
       "白云": {
-        "2026-12-15": {
-          "text": "阴",
-          "level": "无雨"
-        },
         "2026-12-16": {
-          "text": "小雨转中雨",
-          "level": "中雨"
+          "text": "小雨",
+          "level": "小雨"
         },
         "2026-12-17": {
           "text": "小雨转多云",
@@ -765,6 +761,10 @@
           "level": "无雨"
         },
         "2026-12-21": {
+          "text": "多云",
+          "level": "无雨"
+        },
+        "2026-12-22": {
           "text": "多云",
           "level": "无雨"
         }
@@ -802,13 +802,6 @@
     },
     {
       "district": "白云",
-      "date": "2026-12-16",
-      "level": "中雨",
-      "text": "小雨转中雨",
-      "primary_mm": 6.4
-    },
-    {
-      "district": "白云",
       "date": "2026-12-19",
       "level": "中雨",
       "text": "中雨转小雨",
@@ -832,13 +825,6 @@
     },
     {
       "district": "白云",
-      "date": "2026-12-16",
-      "level": "中雨",
-      "text": "小雨转中雨",
-      "primary_mm": 6.4
-    },
-    {
-      "district": "白云",
       "date": "2026-12-19",
       "level": "中雨",
       "text": "中雨转小雨",
@@ -848,7 +834,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-16T06:00",
+      "fetched_at": "2026-12-16T06:34",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -856,7 +842,7 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-16T06:00",
+      "fetched_at": "2026-12-16T06:34",
       "errors": []
     }
   },
