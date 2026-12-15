@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-15T13:00",
+  "last_run": "2026-12-15T14:00",
   "daily_reports": {
     "2026-12-08": {
       "08": "2026-12-08T08:00",
@@ -105,14 +105,14 @@
   ],
   "prev": {
     "从化": {
-      "rolling24_mm": 0.4,
+      "rolling24_mm": 0.6,
       "rolling24_level": "小雨",
       "day1_mm": 2.6,
       "day1_level": "小雨",
       "official_level": "小雨"
     },
     "花都": {
-      "rolling24_mm": 0.8,
+      "rolling24_mm": 1.1,
       "rolling24_level": "小雨",
       "day1_mm": 3.9,
       "day1_level": "小雨",
@@ -121,7 +121,7 @@
     "白云": {
       "rolling24_mm": 0.2,
       "rolling24_level": "小雨",
-      "day1_mm": 1.2,
+      "day1_mm": 1.1,
       "day1_level": "小雨",
       "official_level": "小雨"
     }
