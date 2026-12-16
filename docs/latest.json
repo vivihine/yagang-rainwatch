@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-16T16:00",
+  "run_time": "2026-12-16T17:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -25,29 +25,29 @@
           "mm": 1.1,
           "level": "小雨",
           "concern": "无",
-          "spread_mm": 5.1,
+          "spread_mm": 6.5,
           "max_point": {
             "name": "太平场镇",
             "mm": 1.4,
             "level": "小雨"
           },
-          "peer_mm": 6.2,
+          "peer_mm": 4.3,
           "agreement": "一致",
           "official_level": "小雨",
           "official_text": "小雨转多云"
         },
         {
           "date": "2026-12-18",
-          "mm": 3.8,
+          "mm": 4.6,
           "level": "小雨",
           "concern": "无",
           "spread_mm": 6.9,
           "max_point": {
             "name": "流溪河山庄",
-            "mm": 3.8,
+            "mm": 4.6,
             "level": "小雨"
           },
-          "peer_mm": 0.5,
+          "peer_mm": 0.0,
           "agreement": "一致",
           "official_level": "小雨",
           "official_text": "多云转小雨"
@@ -57,13 +57,13 @@
           "mm": 14.6,
           "level": "中雨",
           "concern": "关注",
-          "spread_mm": 8.3,
+          "spread_mm": 11.6,
           "max_point": {
             "name": "流溪河山庄",
             "mm": 15.4,
             "level": "中雨"
           },
-          "peer_mm": 16.2,
+          "peer_mm": 14.9,
           "agreement": "一致",
           "official_level": "中雨",
           "official_text": "中雨转小雨"
@@ -104,38 +104,38 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 6.7,
+          "mm": 5.6,
           "level": "小雨",
           "level_kind": "24h累计",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "流溪河山庄",
-            "mm": 6.7
+            "mm": 5.6
           }
         },
         {
           "hours": 72,
-          "mm": 21.4,
+          "mm": 22.4,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
             "name": "流溪河山庄",
-            "mm": 21.4
+            "mm": 22.4
           }
         },
         {
           "hours": 120,
-          "mm": 31.8,
+          "mm": 32.6,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
             "name": "流溪河山庄",
-            "mm": 31.8
+            "mm": 33.1
           }
         }
       ],
@@ -144,13 +144,13 @@
         "mm": 14.6,
         "level": "中雨",
         "concern": "关注",
-        "spread_mm": 8.3,
+        "spread_mm": 11.6,
         "max_point": {
           "name": "流溪河山庄",
           "mm": 15.4,
           "level": "中雨"
         },
-        "peer_mm": 16.2,
+        "peer_mm": 14.9,
         "agreement": "一致",
         "official_level": "中雨",
         "official_text": "中雨转小雨"
@@ -169,45 +169,45 @@
           "mm": 1.0,
           "level": "小雨",
           "concern": "无",
-          "spread_mm": 5.2,
+          "spread_mm": 7.3,
           "max_point": {
             "name": "花都城区",
             "mm": 1.1,
             "level": "小雨"
           },
-          "peer_mm": 5.5,
+          "peer_mm": 0.3,
           "agreement": "一致",
           "official_level": "小雨",
           "official_text": "小雨转多云"
         },
         {
           "date": "2026-12-18",
-          "mm": 3.6,
+          "mm": 5.7,
           "level": "小雨",
           "concern": "无",
-          "spread_mm": 7.8,
+          "spread_mm": 7.0,
           "max_point": {
             "name": "白坭墟",
             "mm": 6.0,
             "level": "小雨"
           },
           "peer_mm": 0.0,
-          "agreement": "一致",
+          "agreement": "接近",
           "official_level": "小雨",
           "official_text": "多云转小雨"
         },
         {
           "date": "2026-12-19",
-          "mm": 15.2,
+          "mm": 16.1,
           "level": "中雨",
           "concern": "关注",
-          "spread_mm": 12.3,
+          "spread_mm": 13.8,
           "max_point": {
-            "name": "白坭墟",
-            "mm": 16.4,
+            "name": "大坳",
+            "mm": 17.0,
             "level": "中雨"
           },
-          "peer_mm": 16.2,
+          "peer_mm": 17.3,
           "agreement": "一致",
           "official_level": "中雨",
           "official_text": "中雨转小雨"
@@ -248,26 +248,26 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 10.4,
-          "level": "中雨",
+          "mm": 7.4,
+          "level": "小雨",
           "level_kind": "24h累计",
-          "max_daily_level": "中雨",
-          "concern": "关注",
+          "max_daily_level": "小雨",
+          "concern": "无",
           "max_point": {
-            "name": "白坭墟",
-            "mm": 15.1
+            "name": "大坳",
+            "mm": 8.2
           }
         },
         {
           "hours": 72,
-          "mm": 25.4,
+          "mm": 28.2,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
             "name": "白坭墟",
-            "mm": 33.1
+            "mm": 32.8
           }
         },
         {
@@ -278,23 +278,23 @@
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
-            "name": "花都城区",
-            "mm": 34.0
+            "name": "白坭墟",
+            "mm": 33.3
           }
         }
       ],
       "peak": {
         "date": "2026-12-19",
-        "mm": 15.2,
+        "mm": 16.1,
         "level": "中雨",
         "concern": "关注",
-        "spread_mm": 12.3,
+        "spread_mm": 13.8,
         "max_point": {
-          "name": "白坭墟",
-          "mm": 16.4,
+          "name": "大坳",
+          "mm": 17.0,
           "level": "中雨"
         },
-        "peer_mm": 16.2,
+        "peer_mm": 17.3,
         "agreement": "一致",
         "official_level": "中雨",
         "official_text": "中雨转小雨"
@@ -313,45 +313,45 @@
           "mm": 2.4,
           "level": "小雨",
           "concern": "无",
-          "spread_mm": 4.2,
+          "spread_mm": 6.6,
           "max_point": {
             "name": "白云河口",
             "mm": 2.8,
             "level": "小雨"
           },
-          "peer_mm": 4.6,
+          "peer_mm": 0.6,
           "agreement": "一致",
           "official_level": "小雨",
           "official_text": "小雨转多云"
         },
         {
           "date": "2026-12-18",
-          "mm": 2.1,
+          "mm": 5.4,
           "level": "小雨",
           "concern": "无",
-          "spread_mm": 8.0,
+          "spread_mm": 7.8,
           "max_point": {
-            "name": "白云河口",
-            "mm": 2.2,
+            "name": "李溪坝",
+            "mm": 5.8,
             "level": "小雨"
           },
           "peer_mm": 0.0,
-          "agreement": "一致",
+          "agreement": "接近",
           "official_level": "小雨",
           "official_text": "多云转小雨"
         },
         {
           "date": "2026-12-19",
-          "mm": 15.2,
+          "mm": 16.5,
           "level": "中雨",
           "concern": "关注",
           "spread_mm": 13.1,
           "max_point": {
-            "name": "李溪坝",
-            "mm": 17.3,
+            "name": "白云河口",
+            "mm": 17.0,
             "level": "中雨"
           },
-          "peer_mm": 16.4,
+          "peer_mm": 14.3,
           "agreement": "一致",
           "official_level": "中雨",
           "official_text": "中雨转小雨"
@@ -377,10 +377,10 @@
           "mm": 0.8,
           "level": "小雨",
           "concern": "无",
-          "spread_mm": 1.6,
+          "spread_mm": 1.5,
           "max_point": {
             "name": "李溪坝",
-            "mm": 1.1,
+            "mm": 1.2,
             "level": "小雨"
           },
           "peer_mm": 0.0,
@@ -392,53 +392,53 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 7.4,
+          "mm": 7.8,
           "level": "小雨",
           "level_kind": "24h累计",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
-            "name": "李溪坝",
-            "mm": 14.5
+            "name": "白云河口",
+            "mm": 8.2
           }
         },
         {
           "hours": 72,
-          "mm": 19.4,
+          "mm": 25.8,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
             "name": "李溪坝",
-            "mm": 28.3
+            "mm": 26.3
           }
         },
         {
           "hours": 120,
-          "mm": 31.5,
+          "mm": 29.8,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
             "name": "李溪坝",
-            "mm": 37.3
+            "mm": 31.1
           }
         }
       ],
       "peak": {
         "date": "2026-12-19",
-        "mm": 15.2,
+        "mm": 16.5,
         "level": "中雨",
         "concern": "关注",
         "spread_mm": 13.1,
         "max_point": {
-          "name": "李溪坝",
-          "mm": 17.3,
+          "name": "白云河口",
+          "mm": 17.0,
           "level": "中雨"
         },
-        "peer_mm": 16.4,
+        "peer_mm": 14.3,
         "agreement": "一致",
         "official_level": "中雨",
         "official_text": "中雨转小雨"
@@ -454,7 +454,7 @@
       "approx": false,
       "daily": {
         "2026-12-17": 0.8,
-        "2026-12-18": 3.8,
+        "2026-12-18": 4.6,
         "2026-12-19": 15.4,
         "2026-12-20": 0.0,
         "2026-12-21": 1.1
@@ -467,9 +467,9 @@
         "2026-12-21": "小雨"
       },
       "rolling": {
-        "24": 6.7,
-        "72": 21.4,
-        "120": 31.8
+        "24": 5.6,
+        "72": 22.4,
+        "120": 33.1
       }
     },
     "CH-02": {
@@ -479,7 +479,7 @@
       "approx": false,
       "daily": {
         "2026-12-17": 1.4,
-        "2026-12-18": 3.8,
+        "2026-12-18": 4.6,
         "2026-12-19": 14.8,
         "2026-12-20": 0.0,
         "2026-12-21": 0.9
@@ -492,9 +492,9 @@
         "2026-12-21": "小雨"
       },
       "rolling": {
-        "24": 6.7,
-        "72": 21.4,
-        "120": 31.8
+        "24": 5.6,
+        "72": 22.4,
+        "120": 32.6
       }
     },
     "CH-03": {
@@ -504,7 +504,7 @@
       "approx": false,
       "daily": {
         "2026-12-17": 1.1,
-        "2026-12-18": 3.8,
+        "2026-12-18": 4.6,
         "2026-12-19": 13.6,
         "2026-12-20": 0.0,
         "2026-12-21": 0.9
@@ -517,9 +517,9 @@
         "2026-12-21": "小雨"
       },
       "rolling": {
-        "24": 6.7,
-        "72": 21.4,
-        "120": 31.8
+        "24": 5.6,
+        "72": 22.4,
+        "120": 32.1
       }
     },
     "HD-01": {
@@ -529,8 +529,8 @@
       "approx": false,
       "daily": {
         "2026-12-17": 1.0,
-        "2026-12-18": 2.2,
-        "2026-12-19": 14.2,
+        "2026-12-18": 5.1,
+        "2026-12-19": 17.0,
         "2026-12-20": 0.0,
         "2026-12-21": 0.6
       },
@@ -542,9 +542,9 @@
         "2026-12-21": "小雨"
       },
       "rolling": {
-        "24": 3.8,
-        "72": 14.9,
-        "120": 28.6
+        "24": 8.2,
+        "72": 25.5,
+        "120": 31.9
       }
     },
     "HD-02": {
@@ -567,9 +567,9 @@
         "2026-12-21": "小雨"
       },
       "rolling": {
-        "24": 15.1,
-        "72": 33.1,
-        "120": 33.8
+        "24": 7.2,
+        "72": 32.8,
+        "120": 33.3
       }
     },
     "HD-03": {
@@ -579,7 +579,7 @@
       "approx": true,
       "daily": {
         "2026-12-17": 1.1,
-        "2026-12-18": 2.6,
+        "2026-12-18": 5.8,
         "2026-12-19": 15.0,
         "2026-12-20": 0.0,
         "2026-12-21": 1.0
@@ -592,9 +592,9 @@
         "2026-12-21": "小雨"
       },
       "rolling": {
-        "24": 12.4,
-        "72": 28.3,
-        "120": 34.0
+        "24": 6.8,
+        "72": 26.3,
+        "120": 31.1
       }
     },
     "BY-01": {
@@ -604,10 +604,10 @@
       "approx": false,
       "daily": {
         "2026-12-17": 1.6,
-        "2026-12-18": 1.8,
-        "2026-12-19": 17.3,
+        "2026-12-18": 5.8,
+        "2026-12-19": 15.3,
         "2026-12-20": 0.0,
-        "2026-12-21": 1.1
+        "2026-12-21": 1.2
       },
       "daily_level": {
         "2026-12-17": "小雨",
@@ -617,9 +617,9 @@
         "2026-12-21": "小雨"
       },
       "rolling": {
-        "24": 14.5,
-        "72": 28.3,
-        "120": 37.3
+        "24": 6.8,
+        "72": 26.3,
+        "120": 31.1
       }
     },
     "BY-02": {
@@ -629,8 +629,8 @@
       "approx": false,
       "daily": {
         "2026-12-17": 2.8,
-        "2026-12-18": 2.2,
-        "2026-12-19": 14.2,
+        "2026-12-18": 5.1,
+        "2026-12-19": 17.0,
         "2026-12-20": 0.0,
         "2026-12-21": 0.6
       },
@@ -642,9 +642,9 @@
         "2026-12-21": "小雨"
       },
       "rolling": {
-        "24": 3.8,
-        "72": 14.9,
-        "120": 28.6
+        "24": 8.2,
+        "72": 25.5,
+        "120": 29.1
       }
     },
     "BY-03": {
@@ -654,8 +654,8 @@
       "approx": false,
       "daily": {
         "2026-12-17": 2.8,
-        "2026-12-18": 2.2,
-        "2026-12-19": 14.2,
+        "2026-12-18": 5.1,
+        "2026-12-19": 17.0,
         "2026-12-20": 0.0,
         "2026-12-21": 0.6
       },
@@ -667,16 +667,16 @@
         "2026-12-21": "小雨"
       },
       "rolling": {
-        "24": 3.8,
-        "72": 14.9,
-        "120": 28.6
+        "24": 8.2,
+        "72": 25.5,
+        "120": 29.1
       }
     }
   },
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-16T16:00",
+    "fetched_at": "2026-12-16T17:00",
     "errors": [],
     "districts": {
       "从化": {
@@ -784,21 +784,21 @@
       "date": "2026-12-19",
       "level": "中雨",
       "text": "中雨转小雨",
-      "primary_mm": 15.2
+      "primary_mm": 16.1
     },
     {
       "district": "白云",
       "date": "2026-12-19",
       "level": "中雨",
       "text": "中雨转小雨",
-      "primary_mm": 15.2
+      "primary_mm": 16.5
     }
   ],
   "official_divergence": [],
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-16T16:00",
+      "fetched_at": "2026-12-16T17:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -806,7 +806,7 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-16T16:00",
+      "fetched_at": "2026-12-16T17:00",
       "errors": []
     }
   },
@@ -814,8 +814,8 @@
     "status": "ok",
     "summary": "两源一致",
     "counts": {
-      "一致": 15,
-      "接近": 0,
+      "一致": 13,
+      "接近": 2,
       "分歧": 0,
       "无对比": 0
     }
