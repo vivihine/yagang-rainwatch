@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-18T10:39",
+  "run_time": "2026-12-18T10:59",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -25,7 +25,7 @@
           "mm": 9.0,
           "level": "小雨",
           "concern": "无",
-          "spread_mm": 24.9,
+          "spread_mm": 23.0,
           "max_point": {
             "name": "太平场镇",
             "mm": 9.2,
@@ -41,7 +41,7 @@
           "mm": 0.0,
           "level": "无雨",
           "concern": "无",
-          "spread_mm": 0.1,
+          "spread_mm": 0.3,
           "max_point": {
             "name": "流溪河山庄",
             "mm": 0.0,
@@ -144,7 +144,7 @@
         "mm": 9.0,
         "level": "小雨",
         "concern": "无",
-        "spread_mm": 24.9,
+        "spread_mm": 23.0,
         "max_point": {
           "name": "太平场镇",
           "mm": 9.2,
@@ -169,7 +169,7 @@
           "mm": 7.3,
           "level": "小雨",
           "concern": "无",
-          "spread_mm": 19.4,
+          "spread_mm": 18.4,
           "max_point": {
             "name": "大坳",
             "mm": 8.1,
@@ -185,7 +185,7 @@
           "mm": 0.0,
           "level": "无雨",
           "concern": "无",
-          "spread_mm": 0.1,
+          "spread_mm": 0.2,
           "max_point": {
             "name": "大坳",
             "mm": 0.0,
@@ -288,7 +288,7 @@
         "mm": 7.3,
         "level": "小雨",
         "concern": "无",
-        "spread_mm": 19.4,
+        "spread_mm": 18.4,
         "max_point": {
           "name": "大坳",
           "mm": 8.1,
@@ -313,7 +313,7 @@
           "mm": 8.0,
           "level": "小雨",
           "concern": "无",
-          "spread_mm": 19.7,
+          "spread_mm": 18.5,
           "max_point": {
             "name": "白云河口",
             "mm": 8.1,
@@ -329,7 +329,7 @@
           "mm": 0.0,
           "level": "无雨",
           "concern": "无",
-          "spread_mm": 1.2,
+          "spread_mm": 0.1,
           "max_point": {
             "name": "李溪坝",
             "mm": 0.0,
@@ -432,7 +432,7 @@
         "mm": 8.0,
         "level": "小雨",
         "concern": "无",
-        "spread_mm": 19.7,
+        "spread_mm": 18.5,
         "max_point": {
           "name": "白云河口",
           "mm": 8.1,
@@ -676,7 +676,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-18T10:39",
+    "fetched_at": "2026-12-18T10:59",
     "errors": [],
     "districts": {
       "从化": {
@@ -820,7 +820,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-18T10:39",
+      "fetched_at": "2026-12-18T10:59",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -828,7 +828,7 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-18T10:39",
+      "fetched_at": "2026-12-18T10:59",
       "errors": []
     }
   },
