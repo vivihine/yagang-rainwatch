@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-19T10:00",
+  "run_time": "2026-12-19T11:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -104,38 +104,38 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 12.7,
+          "mm": 12.6,
           "level": "中雨",
           "level_kind": "24h累计",
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
             "name": "太平场镇",
-            "mm": 13.7
+            "mm": 13.6
           }
         },
         {
           "hours": 72,
-          "mm": 12.7,
+          "mm": 12.6,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "太平场镇",
-            "mm": 13.7
+            "mm": 13.6
           }
         },
         {
           "hours": 120,
-          "mm": 12.7,
+          "mm": 12.6,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "太平场镇",
-            "mm": 13.7
+            "mm": 13.6
           }
         }
       ],
@@ -248,38 +248,38 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 9.0,
+          "mm": 8.9,
           "level": "小雨",
           "level_kind": "24h累计",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "大坳",
-            "mm": 16.7
+            "mm": 16.6
           }
         },
         {
           "hours": 72,
-          "mm": 9.1,
+          "mm": 9.0,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "大坳",
-            "mm": 16.7
+            "mm": 16.6
           }
         },
         {
           "hours": 120,
-          "mm": 9.9,
+          "mm": 9.8,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "大坳",
-            "mm": 16.7
+            "mm": 16.6
           }
         }
       ],
@@ -392,18 +392,30 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 12.6,
+          "mm": 12.5,
           "level": "中雨",
           "level_kind": "24h累计",
           "max_daily_level": "中雨",
           "concern": "关注",
           "max_point": {
             "name": "白云河口",
-            "mm": 16.5
+            "mm": 16.4
           }
         },
         {
           "hours": 72,
+          "mm": 12.6,
+          "level": "小雨",
+          "level_kind": "日均强度",
+          "max_daily_level": "小雨",
+          "concern": "无",
+          "max_point": {
+            "name": "白云河口",
+            "mm": 16.4
+          }
+        },
+        {
+          "hours": 120,
           "mm": 12.7,
           "level": "小雨",
           "level_kind": "日均强度",
@@ -411,19 +423,7 @@
           "concern": "无",
           "max_point": {
             "name": "白云河口",
-            "mm": 16.5
-          }
-        },
-        {
-          "hours": 120,
-          "mm": 12.8,
-          "level": "小雨",
-          "level_kind": "日均强度",
-          "max_daily_level": "小雨",
-          "concern": "无",
-          "max_point": {
-            "name": "白云河口",
-            "mm": 16.5
+            "mm": 16.4
           }
         }
       ],
@@ -492,9 +492,9 @@
         "2026-12-24": "无雨"
       },
       "rolling": {
-        "24": 13.7,
-        "72": 13.7,
-        "120": 13.7
+        "24": 13.6,
+        "72": 13.6,
+        "120": 13.6
       }
     },
     "CH-03": {
@@ -542,9 +542,9 @@
         "2026-12-24": "无雨"
       },
       "rolling": {
-        "24": 16.7,
-        "72": 16.7,
-        "120": 16.7
+        "24": 16.6,
+        "72": 16.6,
+        "120": 16.6
       }
     },
     "HD-02": {
@@ -567,8 +567,8 @@
         "2026-12-24": "无雨"
       },
       "rolling": {
-        "24": 5.5,
-        "72": 5.5,
+        "24": 5.4,
+        "72": 5.4,
         "120": 7.3
       }
     },
@@ -642,9 +642,9 @@
         "2026-12-24": "无雨"
       },
       "rolling": {
-        "24": 16.5,
-        "72": 16.5,
-        "120": 16.5
+        "24": 16.4,
+        "72": 16.4,
+        "120": 16.4
       }
     },
     "BY-03": {
@@ -667,16 +667,16 @@
         "2026-12-24": "无雨"
       },
       "rolling": {
-        "24": 16.5,
-        "72": 16.5,
-        "120": 16.5
+        "24": 16.4,
+        "72": 16.4,
+        "120": 16.4
       }
     }
   },
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-19T10:00",
+    "fetched_at": "2026-12-19T11:00",
     "errors": [],
     "districts": {
       "从化": {
@@ -776,7 +776,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-19T10:00",
+      "fetched_at": "2026-12-19T11:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -784,7 +784,7 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-19T10:00",
+      "fetched_at": "2026-12-19T11:00",
       "errors": []
     }
   },
