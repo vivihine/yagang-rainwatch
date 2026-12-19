@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-19T22:00",
+  "run_time": "2026-12-19T23:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -57,7 +57,7 @@
           "mm": 0.0,
           "level": "无雨",
           "concern": "无",
-          "spread_mm": 0.0,
+          "spread_mm": 0.1,
           "max_point": {
             "name": "流溪河山庄",
             "mm": 0.0,
@@ -104,38 +104,38 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 1.1,
+          "mm": 2.4,
           "level": "小雨",
           "level_kind": "24h累计",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
-            "name": "流溪河山庄",
-            "mm": 1.1
+            "name": "从化城区",
+            "mm": 3.1
           }
         },
         {
           "hours": 72,
-          "mm": 1.1,
+          "mm": 2.4,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "无雨",
           "concern": "无",
           "max_point": {
-            "name": "流溪河山庄",
-            "mm": 1.1
+            "name": "从化城区",
+            "mm": 3.1
           }
         },
         {
           "hours": 120,
-          "mm": 1.1,
+          "mm": 2.4,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
-            "name": "流溪河山庄",
-            "mm": 1.1
+            "name": "从化城区",
+            "mm": 3.2
           }
         }
       ],
@@ -201,7 +201,7 @@
           "mm": 0.0,
           "level": "无雨",
           "concern": "无",
-          "spread_mm": 0.0,
+          "spread_mm": 0.1,
           "max_point": {
             "name": "大坳",
             "mm": 0.0,
@@ -248,38 +248,38 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 1.1,
+          "mm": 1.9,
           "level": "小雨",
           "level_kind": "24h累计",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "白坭墟",
-            "mm": 1.8
+            "mm": 3.2
           }
         },
         {
           "hours": 72,
-          "mm": 1.1,
+          "mm": 1.9,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "无雨",
           "concern": "无",
           "max_point": {
             "name": "白坭墟",
-            "mm": 1.8
+            "mm": 3.2
           }
         },
         {
           "hours": 120,
-          "mm": 1.1,
+          "mm": 2.0,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "白坭墟",
-            "mm": 1.8
+            "mm": 3.2
           }
         }
       ],
@@ -345,7 +345,7 @@
           "mm": 0.0,
           "level": "无雨",
           "concern": "无",
-          "spread_mm": 0.0,
+          "spread_mm": 0.1,
           "max_point": {
             "name": "李溪坝",
             "mm": 0.0,
@@ -361,7 +361,7 @@
           "mm": 0.0,
           "level": "无雨",
           "concern": "无",
-          "spread_mm": 0.1,
+          "spread_mm": 0.2,
           "max_point": {
             "name": "李溪坝",
             "mm": 0.0,
@@ -392,38 +392,38 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 0.5,
+          "mm": 0.9,
           "level": "小雨",
           "level_kind": "24h累计",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "李溪坝",
-            "mm": 0.9
+            "mm": 2.3
           }
         },
         {
           "hours": 72,
-          "mm": 0.5,
+          "mm": 0.9,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "无雨",
           "concern": "无",
           "max_point": {
             "name": "李溪坝",
-            "mm": 0.9
+            "mm": 2.3
           }
         },
         {
           "hours": 120,
-          "mm": 0.5,
+          "mm": 0.9,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "李溪坝",
-            "mm": 0.9
+            "mm": 2.5
           }
         }
       ],
@@ -467,9 +467,9 @@
         "2026-12-24": "小雨"
       },
       "rolling": {
-        "24": 1.1,
-        "72": 1.1,
-        "120": 1.1
+        "24": 1.7,
+        "72": 1.7,
+        "120": 1.7
       }
     },
     "CH-02": {
@@ -492,9 +492,9 @@
         "2026-12-24": "小雨"
       },
       "rolling": {
-        "24": 1.1,
-        "72": 1.1,
-        "120": 1.1
+        "24": 2.3,
+        "72": 2.3,
+        "120": 2.3
       }
     },
     "CH-03": {
@@ -517,9 +517,9 @@
         "2026-12-24": "小雨"
       },
       "rolling": {
-        "24": 1.1,
-        "72": 1.1,
-        "120": 1.1
+        "24": 3.1,
+        "72": 3.1,
+        "120": 3.2
       }
     },
     "HD-01": {
@@ -567,9 +567,9 @@
         "2026-12-24": "小雨"
       },
       "rolling": {
-        "24": 1.8,
-        "72": 1.8,
-        "120": 1.8
+        "24": 3.2,
+        "72": 3.2,
+        "120": 3.2
       }
     },
     "HD-03": {
@@ -592,9 +592,9 @@
         "2026-12-24": "小雨"
       },
       "rolling": {
-        "24": 1.2,
-        "72": 1.2,
-        "120": 1.2
+        "24": 2.3,
+        "72": 2.3,
+        "120": 2.5
       }
     },
     "BY-01": {
@@ -617,9 +617,9 @@
         "2026-12-24": "小雨"
       },
       "rolling": {
-        "24": 0.9,
-        "72": 0.9,
-        "120": 0.9
+        "24": 2.3,
+        "72": 2.3,
+        "120": 2.5
       }
     },
     "BY-02": {
@@ -676,7 +676,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-19T22:00",
+    "fetched_at": "2026-12-19T23:00",
     "errors": [],
     "districts": {
       "从化": {
@@ -776,7 +776,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-19T22:00",
+      "fetched_at": "2026-12-19T23:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -784,7 +784,7 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-19T22:00",
+      "fetched_at": "2026-12-19T23:00",
       "errors": []
     }
   },
