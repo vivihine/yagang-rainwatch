@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-19T17:00",
+  "run_time": "2026-12-19T17:43",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -34,7 +34,7 @@
           "peer_mm": 0.0,
           "agreement": "一致",
           "official_level": "无雨",
-          "official_text": "多云"
+          "official_text": "多云转晴"
         },
         {
           "date": "2026-12-21",
@@ -50,7 +50,7 @@
           "peer_mm": 0.0,
           "agreement": "一致",
           "official_level": "无雨",
-          "official_text": "多云"
+          "official_text": "晴"
         },
         {
           "date": "2026-12-22",
@@ -66,7 +66,7 @@
           "peer_mm": 0.0,
           "agreement": "一致",
           "official_level": "无雨",
-          "official_text": "多云"
+          "official_text": "晴转多云"
         },
         {
           "date": "2026-12-23",
@@ -95,7 +95,7 @@
             "mm": 0.6,
             "level": "小雨"
           },
-          "peer_mm": 0.6,
+          "peer_mm": 0.0,
           "agreement": "一致",
           "official_level": "无雨",
           "official_text": "多云"
@@ -150,7 +150,7 @@
           "mm": 0.6,
           "level": "小雨"
         },
-        "peer_mm": 0.6,
+        "peer_mm": 0.0,
         "agreement": "一致",
         "official_level": "无雨",
         "official_text": "多云"
@@ -178,7 +178,7 @@
           "peer_mm": 0.0,
           "agreement": "一致",
           "official_level": "无雨",
-          "official_text": "多云"
+          "official_text": "多云转晴"
         },
         {
           "date": "2026-12-21",
@@ -194,7 +194,7 @@
           "peer_mm": 0.0,
           "agreement": "一致",
           "official_level": "无雨",
-          "official_text": "多云"
+          "official_text": "晴"
         },
         {
           "date": "2026-12-22",
@@ -210,7 +210,7 @@
           "peer_mm": 0.0,
           "agreement": "一致",
           "official_level": "无雨",
-          "official_text": "多云"
+          "official_text": "晴转多云"
         },
         {
           "date": "2026-12-23",
@@ -223,7 +223,7 @@
             "mm": 0.0,
             "level": "无雨"
           },
-          "peer_mm": 1.0,
+          "peer_mm": 0.5,
           "agreement": "一致",
           "official_level": "无雨",
           "official_text": "多云"
@@ -239,7 +239,7 @@
             "mm": 0.8,
             "level": "小雨"
           },
-          "peer_mm": 0.4,
+          "peer_mm": 0.0,
           "agreement": "一致",
           "official_level": "无雨",
           "official_text": "多云"
@@ -294,7 +294,7 @@
           "mm": 0.8,
           "level": "小雨"
         },
-        "peer_mm": 0.4,
+        "peer_mm": 0.0,
         "agreement": "一致",
         "official_level": "无雨",
         "official_text": "多云"
@@ -322,7 +322,7 @@
           "peer_mm": 0.0,
           "agreement": "一致",
           "official_level": "无雨",
-          "official_text": "多云"
+          "official_text": "晴"
         },
         {
           "date": "2026-12-21",
@@ -338,7 +338,7 @@
           "peer_mm": 0.0,
           "agreement": "一致",
           "official_level": "无雨",
-          "official_text": "多云"
+          "official_text": "晴"
         },
         {
           "date": "2026-12-22",
@@ -354,7 +354,7 @@
           "peer_mm": 0.0,
           "agreement": "一致",
           "official_level": "无雨",
-          "official_text": "多云"
+          "official_text": "晴转多云"
         },
         {
           "date": "2026-12-23",
@@ -367,7 +367,7 @@
             "mm": 0.0,
             "level": "无雨"
           },
-          "peer_mm": 0.5,
+          "peer_mm": 0.3,
           "agreement": "一致",
           "official_level": "无雨",
           "official_text": "多云"
@@ -383,7 +383,7 @@
             "mm": 0.8,
             "level": "小雨"
           },
-          "peer_mm": 0.2,
+          "peer_mm": 0.0,
           "agreement": "一致",
           "official_level": "无雨",
           "official_text": "多云"
@@ -438,7 +438,7 @@
           "mm": 0.8,
           "level": "小雨"
         },
-        "peer_mm": 0.2,
+        "peer_mm": 0.0,
         "agreement": "一致",
         "official_level": "无雨",
         "official_text": "多云"
@@ -676,7 +676,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-19T17:00",
+    "fetched_at": "2026-12-19T17:43",
     "errors": [],
     "districts": {
       "从化": {
@@ -685,15 +685,15 @@
           "level": "小雨"
         },
         "2026-12-20": {
-          "text": "多云",
+          "text": "多云转晴",
           "level": "无雨"
         },
         "2026-12-21": {
-          "text": "多云",
+          "text": "晴",
           "level": "无雨"
         },
         "2026-12-22": {
-          "text": "多云",
+          "text": "晴转多云",
           "level": "无雨"
         },
         "2026-12-23": {
@@ -711,19 +711,19 @@
       },
       "花都": {
         "2026-12-19": {
-          "text": "中雨",
-          "level": "中雨"
+          "text": "小雨",
+          "level": "小雨"
         },
         "2026-12-20": {
-          "text": "多云",
+          "text": "多云转晴",
           "level": "无雨"
         },
         "2026-12-21": {
-          "text": "多云",
+          "text": "晴",
           "level": "无雨"
         },
         "2026-12-22": {
-          "text": "多云",
+          "text": "晴转多云",
           "level": "无雨"
         },
         "2026-12-23": {
@@ -741,19 +741,19 @@
       },
       "白云": {
         "2026-12-19": {
-          "text": "中雨转小雨",
-          "level": "中雨"
+          "text": "小雨",
+          "level": "小雨"
         },
         "2026-12-20": {
-          "text": "多云",
+          "text": "晴",
           "level": "无雨"
         },
         "2026-12-21": {
-          "text": "多云",
+          "text": "晴",
           "level": "无雨"
         },
         "2026-12-22": {
-          "text": "多云",
+          "text": "晴转多云",
           "level": "无雨"
         },
         "2026-12-23": {
@@ -776,7 +776,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-19T17:00",
+      "fetched_at": "2026-12-19T17:43",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -784,7 +784,7 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-19T17:00",
+      "fetched_at": "2026-12-19T17:43",
       "errors": []
     }
   },
