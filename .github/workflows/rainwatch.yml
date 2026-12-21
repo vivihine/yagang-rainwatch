@@ -103,6 +103,7 @@ jobs:
           if [ -n "$(git status --porcelain data)" ]; then
             git add data
             git commit -m "health: failure $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase origin main || { git rebase --abort 2>/dev/null || true; }
             git push || true
           fi
 
@@ -113,5 +114,12 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then
             git add -A data docs
             git commit -m "data: $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            pushed=0
+            for attempt in 1 2 3; do
+              if git push; then pushed=1; break; fi
+              echo "push 被拒，同步远端后重试（第 $attempt 次）"
+              git pull --rebase origin main || { git rebase --abort 2>/dev/null || true; sleep 5; }
+              sleep 3
+            done
+            if [ "$pushed" -ne 1 ]; then echo "git push 重试 3 次仍失败"; exit 1; fi
           fi
