@@ -36,6 +36,8 @@ def _build_url(cfg: Config) -> str:
         "models": ",".join(cfg.om["models"]),
         "timezone": cfg.general["timezone"],
         "forecast_days": FORECAST_DAYS,
+        # 同时取过去 60 天逐小时（供 V3 小时雨量接口回填历史；不影响现有逐日/滚动计算）
+        "past_days": GRID_PAST_DAYS,
     })
     # 逗号不转义，避免部分网关对 %2C 处理不一致
     return f"{BASE_URL}?latitude={lats}&longitude={lons}&{params}"
