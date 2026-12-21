@@ -612,13 +612,18 @@ def write_alert_csv(now_iso: str, push_kind: str, events: list[dict],
 
 
 def write_outputs(report: dict, history: list[dict], cfg: Config) -> dict:
-    """写历史、CSV、latest.json、看板 HTML 与 rain_*.json 接口，返回各路径。"""
-    history_path = write_history(report, cfg.data_dir / "history")
-    forecast_csv = write_forecast_csv(report, cfg, cfg.data_dir / "csv")
+    """写历史、CSV、latest.json、看板 HTML 与 rain_*.json 接口，返回各路径。
+
+    小时序列（report["hourly"]，约 70KB）只在生成 rain_hourly_*.json 时使用，
+    不写入 history / latest.json，避免历史存档无谓膨胀。
+    """
+    slim_report = {k: v for k, v in report.items() if k != "hourly"}
+    history_path = write_history(slim_report, cfg.data_dir / "history")
+    forecast_csv = write_forecast_csv(slim_report, cfg, cfg.data_dir / "csv")
     cfg.docs_dir.mkdir(parents=True, exist_ok=True)
-    write_json(cfg.docs_dir / "latest.json", report)
+    write_json(cfg.docs_dir / "latest.json", slim_report)
     dashboard_path = cfg.docs_dir / "index.html"
-    dashboard_path.write_text(render_dashboard(report, history, cfg), encoding="utf-8")
+    dashboard_path.write_text(render_dashboard(slim_report, history, cfg), encoding="utf-8")
     result = {
         "history": history_path,
         "forecast_csv": forecast_csv,
