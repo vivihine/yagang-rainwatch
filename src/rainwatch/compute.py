@@ -9,7 +9,7 @@
 from __future__ import annotations
 
 import logging
-from datetime import datetime, time, timedelta
+from datetime import date, datetime, time, timedelta
 
 from .config import Config
 from .util import median
@@ -86,6 +86,36 @@ def _primary_source(cfg: Config) -> str:
     return getattr(cfg, "primary_source", "openmeteo") or "openmeteo"
 
 
+GRID_FORECAST_DAYS = 15  # rain_latest.json：今天 .. 今天+14（共 15 天）
+_GRID_META_DEFAULT = {"id": "XN-01", "name": "西南涌", "lat": 23.24, "lon": 113.15,
+                      "note": "佛山南海和顺大桥附近", "day_definition": "00:00-24:00"}
+
+
+def _calendar_daily(series: dict[str, list], dates: list[date]) -> dict:
+    """单点逐日（气象日 00:00–24:00，多模式中位数）。dates: date 对象列表。
+
+    返回 {date: {mm, spread, models}}；负值按 0 处理；不足 24h 的 80% 视为缺失（不编造）。
+    """
+    per_model: dict[str, dict] = {}
+    for model, pairs in series.items():
+        sums: dict = {}
+        for day in dates:
+            values = [mm for (t, mm) in pairs if t.date() == day and mm is not None]
+            sums[day] = (round(sum(max(0.0, float(v)) for v in values), 2)
+                         if len(values) >= 24 * 0.8 else None)
+        per_model[model] = sums
+    out: dict = {}
+    for day in dates:
+        vals = [per_model[m][day] for m in per_model if per_model[m].get(day) is not None]
+        if not vals:
+            out[day] = {"mm": None, "spread": 0.0, "models": 0}
+            continue
+        med = max(0.0, median(vals))
+        spread = (max(vals) - min(vals)) if len(vals) >= 2 else 0.0
+        out[day] = {"mm": round(med, 2), "spread": round(max(0.0, spread), 2), "models": len(vals)}
+    return out
+
+
 # ---------------------------------------------------------------- 单点（Open-Meteo 逐小时）
 def _point_daily(series: dict[str, list], days: list[datetime]) -> dict:
     """单点逐日（多模式中位数）。返回 {date: {mm, spread, models}}。"""
@@ -94,7 +124,7 @@ def _point_daily(series: dict[str, list], days: list[datetime]) -> dict:
         sums: dict = {}
         for start in days:
             end = start + timedelta(days=1)
-            values = [mm for (t, mm) in pairs if start <= t < end and mm is not None]
+            values = [max(0.0, mm) for (t, mm) in pairs if start <= t < end and mm is not None]
             expected = 24
             sums[start.date()] = round(sum(values), 2) if len(values) >= expected * 0.8 else None
         per_model[model] = sums
@@ -106,9 +136,9 @@ def _point_daily(series: dict[str, list], days: list[datetime]) -> dict:
         if not vals:
             out[date] = {"mm": None, "spread": 0.0, "models": 0}
             continue
-        med = median(vals)
+        med = max(0.0, median(vals))
         spread = (max(vals) - min(vals)) if len(vals) >= 2 else 0.0
-        out[date] = {"mm": med, "spread": round(spread, 2), "models": len(vals)}
+        out[date] = {"mm": round(med, 2), "spread": round(max(0.0, spread), 2), "models": len(vals)}
     return out
 
 
@@ -120,7 +150,7 @@ def _point_rolling(series: dict[str, list], now: datetime, horizons: list[int]) 
         model_vals: dict[int, float | None] = {}
         for hours in horizons:
             end = start + timedelta(hours=hours)
-            values = [mm for (t, mm) in pairs if start <= t < end and mm is not None]
+            values = [max(0.0, mm) for (t, mm) in pairs if start <= t < end and mm is not None]
             model_vals[hours] = round(sum(values), 2) if values else None
         per_model[model] = model_vals
 
@@ -131,8 +161,8 @@ def _point_rolling(series: dict[str, list], now: datetime, horizons: list[int]) 
             out[hours] = {"mm": None, "spread": 0.0}
             continue
         out[hours] = {
-            "mm": median(vals),
-            "spread": round((max(vals) - min(vals)) if len(vals) >= 2 else 0.0, 2),
+            "mm": max(0.0, median(vals)),
+            "spread": round(max(0.0, (max(vals) - min(vals)) if len(vals) >= 2 else 0.0), 2),
         }
     return out
 
@@ -156,9 +186,9 @@ def _rolling_from_daily(daily_map: dict[str, float | None], now: datetime, hours
         value = daily_map.get(date.isoformat())
         if value is None:
             return None
-        total += float(value) * fraction
+        total += max(0.0, float(value)) * fraction
         cur = seg_end
-    return round(total, 2)
+    return max(0.0, round(total, 2))
 
 
 def _qw_point_daily(qw_map: dict[str, float], days: list[datetime]) -> dict:
@@ -167,6 +197,8 @@ def _qw_point_daily(qw_map: dict[str, float], days: list[datetime]) -> dict:
     for start in days:
         date = start.date()
         value = qw_map.get(date.isoformat())
+        if value is not None:
+            value = max(0.0, float(value))
         out[date] = {"mm": value, "spread": 0.0, "models": 0 if value is None else 1}
     return out
 
@@ -201,10 +233,11 @@ def _official_map(chinawx: dict | None) -> dict[str, dict]:
 
 
 def build_report(cfg: Config, now: datetime, openmeteo: dict, qweather: dict | None,
-                 chinawx: dict | None = None) -> dict:
+                 chinawx: dict | None = None, grid_series: dict | None = None) -> dict:
     """组装包含展示所需全部字段的报告字典（JSON 可序列化）。"""
     days = report_days(now, cfg.general["forecast_days"])
     horizons = cfg.general["rolling_hours"]
+    today = now.date()
     official = _official_map(chinawx)
     official_events: list[dict] = []
     official_divergence: list[dict] = []
@@ -216,6 +249,66 @@ def build_report(cfg: Config, now: datetime, openmeteo: dict, qweather: dict | N
         series = openmeteo["series"].get(point["id"], {})
         om_daily[point["id"]] = _point_daily(series, days)
         om_rolling[point["id"]] = _point_rolling(series, now, horizons)
+
+    # 扩展区级逐日（Open-Meteo 三模式中位数，水文日 08–08，供 rain_latest 接口 15 天使用）
+    ext_days = [datetime.combine(today + timedelta(days=i), time(8, 0))
+                for i in range(GRID_FORECAST_DAYS)]
+    om_ext_daily: dict[str, dict] = {}
+    for point in cfg.points:
+        om_ext_daily[point["id"]] = _point_daily(openmeteo.get("series", {}).get(point["id"], {}), ext_days)
+    forecast_ext: dict[str, dict[str, float | None]] = {}
+    for start in ext_days:
+        date = start.date()
+        for district in cfg.districts:
+            pids = [p["id"] for p in cfg.points if p["district"] == district]
+            vals = [om_ext_daily[pid][date]["mm"] for pid in pids
+                    if om_ext_daily[pid].get(date) and om_ext_daily[pid][date]["mm"] is not None]
+            forecast_ext.setdefault(date.isoformat(), {})[district] = (
+                max(0.0, round(sum(vals) / len(vals), 1)) if vals else None)
+
+    # 独立格点系列（西南涌；气象日 00–24；不参与区级均值/关注提示，不混入 district）
+    grid_out: dict[str, dict] = {}
+    if grid_series and (grid_series.get("series") or {}):
+        gmaps = list(getattr(cfg, "grid_points", []) or [])
+        if not gmaps:
+            gmaps = [dict(_GRID_META_DEFAULT)]
+        gser_map = grid_series.get("series") or {}
+        for meta in gmaps:
+            gser = gser_map.get(meta.get("id")) or gser_map.get(meta.get("name"))
+            if not gser:
+                continue
+            all_dates = sorted({t.date() for pairs in gser.values() for (t, _) in pairs})
+            if not all_dates:
+                continue
+            cal = _calendar_daily(gser, all_dates)
+            gr_roll = _point_rolling(gser, now, horizons)
+            daily_map: dict[str, float] = {}
+            daily_level: dict[str, str] = {}
+            for d in all_dates:
+                mm = cal[d]["mm"]
+                if mm is None:
+                    continue
+                daily_map[d.isoformat()] = round(max(0.0, mm), 1)
+                daily_level[d.isoformat()] = level_of(cfg, mm)
+            rolling_map: dict[int, float | None] = {}
+            for h in horizons:
+                v = gr_roll.get(h, {}).get("mm")
+                rolling_map[h] = None if v is None else max(0.0, round(v, 1))
+            lat = float(meta.get("lat", 0.0))
+            lon = float(meta.get("lon", 0.0))
+            name = str(meta.get("name") or meta.get("id"))
+            grid_out[name] = {
+                "id": str(meta.get("id") or name),
+                "name": name,
+                "lat": lat,
+                "lon": lon,
+                "note": str(meta.get("note") or ""),
+                "source": f"Open-Meteo 格点 {lat:.2f}N, {lon:.2f}E",
+                "day_definition": str(meta.get("day_definition") or "00:00-24:00"),
+                "daily": daily_map,
+                "daily_level": daily_level,
+                "rolling": rolling_map,
+            }
 
     # 和风天气（逐日）
     qw_raw: dict = (qweather or {}).get("daily") or {}
@@ -262,7 +355,7 @@ def build_report(cfg: Config, now: datetime, openmeteo: dict, qweather: dict | N
             "channel": point["channel"],
             "approx": point["approx"],
             "daily": {
-                d.isoformat(): (round(v["mm"], 1) if v["mm"] is not None else None)
+                d.isoformat(): (max(0.0, round(v["mm"], 1)) if v["mm"] is not None else None)
                 for d, v in primary_daily[pid].items()
             },
             "daily_level": {
@@ -270,7 +363,7 @@ def build_report(cfg: Config, now: datetime, openmeteo: dict, qweather: dict | N
                 for d, v in primary_daily[pid].items()
             },
             "rolling": {
-                h: (round(primary_rolling[pid][h]["mm"], 1)
+                h: (max(0.0, round(primary_rolling[pid][h]["mm"], 1))
                     if primary_rolling[pid][h]["mm"] is not None else None)
                 for h in horizons
             },
@@ -299,16 +392,16 @@ def build_report(cfg: Config, now: datetime, openmeteo: dict, qweather: dict | N
                                   "official_level": official_level,
                                   "official_text": off.get("text")})
                 continue
-            mm = round(sum(it[1]["mm"] for it in items) / len(items), 1)
-            spread = round(sum(it[1]["spread"] for it in items) / len(items), 1)
+            mm = max(0.0, round(sum(it[1]["mm"] for it in items) / len(items), 1))
+            spread = max(0.0, round(sum(it[1]["spread"] for it in items) / len(items), 1))
             max_pid, max_val = max(items, key=lambda it: it[1]["mm"])
             max_point = next(p["name"] for p in cfg.points if p["id"] == max_pid)
             peer_vals = []
             for pid in pids:
                 peer_row = (peer_daily.get(pid) or {}).get(date)
                 if peer_row and peer_row.get("mm") is not None:
-                    peer_vals.append(peer_row["mm"])
-            peer_mm = round(sum(peer_vals) / len(peer_vals), 1) if peer_vals else None
+                    peer_vals.append(max(0.0, peer_row["mm"]))
+            peer_mm = max(0.0, round(sum(peer_vals) / len(peer_vals), 1)) if peer_vals else None
             agreement = _agreement(cfg, mm, peer_mm)
             agreement_counts[agreement] = agreement_counts.get(agreement, 0) + 1
             off = official.get(district, {}).get(date.isoformat()) or {}
@@ -328,7 +421,7 @@ def build_report(cfg: Config, now: datetime, openmeteo: dict, qweather: dict | N
                 "level": level_of(cfg, mm),
                 "concern": concern_of(cfg, mm),
                 "spread_mm": spread,
-                "max_point": {"name": max_point, "mm": round(max_val["mm"], 1),
+                "max_point": {"name": max_point, "mm": max(0.0, round(max_val["mm"], 1)),
                               "level": level_of(cfg, max_val["mm"])},
                 "peer_mm": peer_mm,
                 "agreement": agreement,
@@ -343,7 +436,7 @@ def build_report(cfg: Config, now: datetime, openmeteo: dict, qweather: dict | N
             if not vals:
                 rolling_out.append({"hours": hours, "mm": None, "level": None})
                 continue
-            mm = round(sum(v[1]["mm"] for v in vals) / len(vals), 1)
+            mm = max(0.0, round(sum(v[1]["mm"] for v in vals) / len(vals), 1))
             max_pid, max_val = max(vals, key=lambda v: v[1]["mm"])
             max_point = next(p["name"] for p in cfg.points if p["id"] == max_pid)
             if hours == 24:
@@ -369,7 +462,7 @@ def build_report(cfg: Config, now: datetime, openmeteo: dict, qweather: dict | N
                 "level_kind": level_kind,
                 "max_daily_level": max_daily_level,
                 "concern": concern,
-                "max_point": {"name": max_point, "mm": round(max_val["mm"], 1)},
+                "max_point": {"name": max_point, "mm": max(0.0, round(max_val["mm"], 1))},
             })
 
         valid_daily = [d for d in daily_out if d["mm"] is not None]
@@ -426,6 +519,8 @@ def build_report(cfg: Config, now: datetime, openmeteo: dict, qweather: dict | N
         "days": [d.date().isoformat() for d in days],
         "districts": districts_out,
         "points": points_out,
+        "grid": grid_out,
+        "forecast_ext": forecast_ext,
         "warnings": warnings,
         "chinawx": {
             "enabled": bool(chinawx and chinawx.get("enabled", True)),
@@ -444,6 +539,11 @@ def build_report(cfg: Config, now: datetime, openmeteo: dict, qweather: dict | N
             "qweather": None if not qweather else {
                 "fetched_at": qweather.get("fetched_at"),
                 "errors": qweather.get("errors", []),
+            },
+            "grid": None if not grid_series else {
+                "fetched_at": grid_series.get("fetched_at"),
+                "models": grid_series.get("models", []),
+                "past_days": grid_series.get("past_days"),
             },
         },
         "agreement": agreement,
