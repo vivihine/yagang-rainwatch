@@ -61,8 +61,8 @@ def _series(start: datetime, hours: int, value_fn):
 
 
 def fake_openmeteo():
-    start = datetime(2026, 12, 21, 0, 0)
-    hours = 24 * 16  # 12-21 .. 2027-01-05
+    start = datetime(2026, 12, 18, 0, 0)  # 过去 3 天 + 今天起 16 天（逐小时，供小时历史/预报）
+    hours = 24 * 19  # 12-18 .. 2027-01-05 23:00
     series = {"A": _series(start, hours, lambda t: 1.0),
               "B": _series(start, hours, lambda t: 1.0)}
     return {"source": "openmeteo", "fetched_at": "2026-12-21T18:00",
@@ -99,6 +99,12 @@ class TestGridAndNegative(unittest.TestCase):
             self.assertEqual(len(report["forecast_ext"]), 15)
             self.assertEqual(min(report["forecast_ext"]), "2026-12-21")
             self.assertEqual(max(report["forecast_ext"]), "2027-01-04")
+            # 小时序列（同一 OM 源 / 网格）：花都=区级逐小时 1.0，西南涌=格点 0.5
+            self.assertAlmostEqual(report["hourly"]["花都"]["2026-12-22 03:00"], 1.0, places=1)
+            self.assertAlmostEqual(report["hourly"]["白云"]["2026-12-22 03:00"], 1.0, places=1)
+            self.assertAlmostEqual(report["hourly"]["西南涌"]["2026-12-22 03:00"], 0.5, places=1)
+            self.assertIn("2026-12-18 00:00", report["hourly"]["西南涌"])
+            self.assertNotIn("从化", report["hourly"])
 
     def test_negative_hourly_clamped(self):
         series = openmeteo._parse_series(
@@ -220,6 +226,91 @@ class TestInterfaceV3(unittest.TestCase):
             self.assertTrue(result.get("skipped"))
             after = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in out.glob("*.json")}
             self.assertEqual(before, after)
+
+
+class TestHourlyInterface(unittest.TestCase):
+    def _prepare(self, tmp):
+        cfg = fake_cfg(tmp)
+        TestInterfaceV3()._write_archive(cfg)
+        return cfg, build_report(cfg)
+
+    def test_hourly_latest_and_history(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg, report = self._prepare(tmp)
+            interface.write_rain_interface(cfg, report)
+            out = Path(cfg.docs_dir) / "data"
+            latest = json.loads((out / "rain_hourly_latest.json").read_text(encoding="utf-8"))
+            month = json.loads((out / "rain_hourly_2026-12.json").read_text(encoding="utf-8"))
+            manifest = json.loads((out / "rain_manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(latest["schema"], "yagang-rain-v3-hourly")
+            self.assertEqual(latest["districts"], ["花都", "白云", "西南涌"])
+            self.assertEqual(latest["run_time"], report["run_time"])
+            self.assertEqual(latest["coverage"], {"start": "2026-12-21 00:00", "end": "2027-01-05 23:00"})
+            self.assertEqual(latest["series"]["花都"]["hour_definition"], "HH:00-HH+1:00")
+            self.assertEqual(latest["series"]["西南涌"]["source"], "Open-Meteo 格点 23.24N, 113.15E")
+            self.assertEqual(len(latest["hours"]), 384)
+            day = {k: v for k, v in latest["hours"].items() if k.startswith("2026-12-22 ")}
+            self.assertEqual(len(day), 24)
+            for k, row in day.items():
+                self.assertEqual(list(row), ["花都", "白云", "西南涌"])
+                self.assertTrue(all(v >= 0 for v in row.values()))
+            self.assertAlmostEqual(day["2026-12-22 03:00"]["花都"], 1.0, places=1)
+            self.assertAlmostEqual(day["2026-12-22 03:00"]["西南涌"], 0.5, places=1)
+            self.assertNotIn("从化", day["2026-12-22 03:00"])
+            # 历史只含今天之前，12-19..12-20 共 48 小时
+            self.assertEqual(month["schema"], "yagang-rain-v3-hourly")
+            self.assertEqual(month["districts"], ["花都", "白云", "西南涌"])
+            self.assertTrue(all(k[:10] < "2026-12-21" for k in month["hours"]))
+            self.assertEqual(len(month["hours"]), 48)
+            self.assertEqual(sum(1 for k in month["hours"] if k.startswith("2026-12-20 ")), 24)
+            h = manifest["hourly"]
+            self.assertEqual(h["latest"], "data/rain_hourly_latest.json")
+            self.assertEqual(h["months"], {"2026-12": "data/rain_hourly_2026-12.json"})
+            self.assertEqual(h["history_coverage"], {"start": "2026-12-19 00:00", "end": "2026-12-20 23:00"})
+            self.assertEqual(h["forecast_coverage"], {"start": "2026-12-21 00:00", "end": "2027-01-05 23:00"})
+            self.assertLess((out / "rain_hourly_latest.json").stat().st_size, 200_000)
+            self.assertLess((out / "rain_hourly_2026-12.json").stat().st_size, 10_000_000)
+            # 原日雨量接口字段保持兼容
+            self.assertEqual(manifest["months"], {"2026-12": "data/rain_2026-12.json"})
+            self.assertEqual(manifest["forecast_coverage"], {"start": "2026-12-21", "end": "2027-01-04"})
+
+    def test_hourly_missing_and_negative(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg, report = self._prepare(tmp)
+            h = report["hourly"]
+            del h["西南涌"]["2026-12-22 10:00"]      # 仅缺一个区
+            for s in ("花都", "白云", "西南涌"):
+                del h[s]["2026-12-22 11:00"]           # 三区全缺 → 该小时省略
+            h["花都"]["2026-12-22 12:00"] = -0.1       # 负值 → 0
+            interface.write_rain_interface(cfg, report)
+            latest = json.loads((Path(cfg.docs_dir) / "data" / "rain_hourly_latest.json").read_text(encoding="utf-8"))
+            row10 = latest["hours"]["2026-12-22 10:00"]
+            self.assertNotIn("西南涌", row10)
+            self.assertEqual(set(row10), {"花都", "白云"})
+            self.assertNotIn("2026-12-22 11:00", latest["hours"])
+            self.assertEqual(latest["hours"]["2026-12-22 12:00"]["花都"], 0.0)
+
+    def test_hourly_history_stable_and_preserved_when_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg, report = self._prepare(tmp)
+            interface.write_rain_interface(cfg, report)
+            out = Path(cfg.docs_dir) / "data"
+            mp = out / "rain_hourly_2026-12.json"
+            m = json.loads(mp.read_text(encoding="utf-8"))
+            m["hours"]["2026-12-19 00:00"]["花都"] = 9.9
+            mp.write_text(json.dumps(m, ensure_ascii=False), encoding="utf-8")
+            interface.write_rain_interface(cfg, report)
+            m2 = json.loads(mp.read_text(encoding="utf-8"))
+            self.assertAlmostEqual(m2["hours"]["2026-12-19 00:00"]["花都"], 9.9, places=1)
+            before = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in out.glob("rain_hourly_*.json")}
+            rep2 = copy.deepcopy(report)
+            rep2.pop("hourly", None)
+            interface.write_rain_interface(cfg, rep2)
+            after = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in out.glob("rain_hourly_*.json")}
+            self.assertEqual(before, after)
+            man = json.loads((out / "rain_manifest.json").read_text(encoding="utf-8"))
+            self.assertIn("hourly", man)
+            self.assertEqual(man["hourly"]["latest"], "data/rain_hourly_latest.json")
 
 
 class TestRenderGrid(unittest.TestCase):
