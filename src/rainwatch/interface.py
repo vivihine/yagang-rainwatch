@@ -24,7 +24,7 @@ import json
 import logging
 import os
 import re
-from datetime import datetime, timedelta
+from datetime import datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -37,6 +37,42 @@ DISTRICTS = ["花都", "白云", "西南涌"]
 LATEST_DAYS = 15  # today .. today+14
 
 _MONTH_FILE_RE = re.compile(r"^rain_(\d{4}-\d{2})\.json$")
+HOURLY_SCHEMA = "yagang-rain-v3-hourly"
+_HOURLY_MONTH_RE = re.compile(r"^rain_hourly_(\d{4}-\d{2})\.json$")
+
+
+def _read_hourly_month_files(out_dir: Path) -> dict[str, dict]:
+    months: dict[str, dict] = {}
+    if not out_dir.exists():
+        return months
+    for path in sorted(out_dir.glob("rain_hourly_????-??.json")):
+        m = _HOURLY_MONTH_RE.match(path.name)
+        if not m:
+            continue
+        try:
+            obj = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(obj, dict):
+                months[m.group(1)] = obj
+        except (OSError, json.JSONDecodeError) as exc:
+            LOG.warning("读取旧小时月文件失败（忽略）%s：%s", path, exc)
+    return months
+
+
+def _hourly_meta(cfg: Config) -> dict:
+    lat, lon = 23.24, 113.15
+    for g in (getattr(cfg, "grid_points", []) or []):
+        if g.get("name") == "西南涌":
+            lat, lon = float(g.get("lat", lat)), float(g.get("lon", lon))
+            break
+    return {
+        "花都": {"source": "rainwatch 区级面雨量（小时）", "hour_definition": "HH:00-HH+1:00",
+                 "day_definition": "08:00-次日08:00（与日雨量一致；小时→日的聚合日界）"},
+        "白云": {"source": "rainwatch 区级面雨量（小时）", "hour_definition": "HH:00-HH+1:00",
+                 "day_definition": "08:00-次日08:00（与日雨量一致；小时→日的聚合日界）"},
+        "西南涌": {"source": f"Open-Meteo 格点 {lat:.2f}N, {lon:.2f}E",
+                   "hour_definition": "HH:00-HH+1:00",
+                   "day_definition": "00:00-24:00（与日雨量一致；小时→日的聚合日界）"},
+    }
 
 
 def _nonneg(value) -> float | None:
@@ -165,6 +201,11 @@ def write_rain_interface(cfg: Config, report: dict) -> dict:
     out_dir = Path(cfg.docs_dir) / "data"
     out_dir.mkdir(parents=True, exist_ok=True)
     meta = _series_meta(cfg)
+    old_manifest: dict = {}
+    try:
+        old_manifest = json.loads((out_dir / "rain_manifest.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        old_manifest = {}
 
     # ---------- rain_latest.json ----------
     latest_days: dict[str, dict[str, float | None]] = {}
@@ -207,6 +248,7 @@ def write_rain_interface(cfg: Config, report: dict) -> dict:
 
     arch = _archive_history(cfg, today_iso)
     arch_dates = sorted(set(arch["花都"]) | set(arch["白云"]))
+    archive_start = None
     if not arch_dates:
         LOG.warning("历史存档为空：本月度接口只保留已有文件/空（不编造历史）")
     else:
@@ -269,6 +311,114 @@ def write_rain_interface(cfg: Config, report: dict) -> dict:
 
     _write_json_atomic(out_dir / "rain_latest.json", latest_obj)
 
+    # ---------- 小时雨量接口（V3-hourly）：rain_hourly_latest.json / rain_hourly_YYYY-MM.json ----------
+    hourly_rep = report.get("hourly") or {}
+    hourly_meta = _hourly_meta(cfg)
+    hourly_written: list[str] = []
+    hourly_section: dict | None = None
+    has_hourly = bool(hourly_rep) and any(hourly_rep.get(s) for s in DISTRICTS)
+    if has_hourly:
+        start_h = datetime.combine(today, time(0, 0))
+        end_h = datetime.combine(today + timedelta(days=15), time(23, 0))
+        all_keys = sorted({k for s in DISTRICTS for k in (hourly_rep.get(s) or {})
+                           if start_h <= datetime.strptime(k, "%Y-%m-%d %H:%M") <= end_h})
+        latest_hours: dict[str, dict[str, float]] = {}
+        for k in all_keys:
+            row = {}
+            for s in DISTRICTS:
+                v = (hourly_rep.get(s) or {}).get(k)
+                if v is not None:
+                    row[s] = _nonneg(v)
+            if row:
+                latest_hours[k] = row
+        if latest_hours:
+            h_start, h_end = min(latest_hours), max(latest_hours)
+            latest_hourly_obj = {
+                "schema": HOURLY_SCHEMA,
+                "generated_at": generated_at,
+                "run_time": run_time,
+                "timezone": cfg.general.get("timezone", "Asia/Shanghai"),
+                "units": "mm",
+                "districts": DISTRICTS,
+                "series": hourly_meta,
+                "coverage": {"start": h_start, "end": h_end},
+                "hours": latest_hours,
+            }
+            _write_json_atomic(out_dir / "rain_hourly_latest.json", latest_hourly_obj)
+            hourly_written.append("rain_hourly_latest.json")
+
+            # 历史：只含“今天之前”的小时；与日雨量历史覆盖起点对齐；写入后不改旧值
+            hist_start = archive_start
+            if hist_start is None:
+                past_dates = sorted({k[:10] for s in DISTRICTS for k in (hourly_rep.get(s) or {})
+                                     if k[:10] < today_iso})
+                hist_start = past_dates[0] if past_dates else None
+            existing_h = _read_hourly_month_files(out_dir)
+            months_hours: dict[str, dict[str, dict[str, float]]] = {}
+            for month, obj in existing_h.items():
+                hrs = {}
+                for k, vals in (obj.get("hours") or {}).items():
+                    if k[:10] >= today_iso or not isinstance(vals, dict):
+                        continue
+                    row = {s: _nonneg(vals.get(s)) for s in DISTRICTS if vals.get(s) is not None}
+                    if row:
+                        hrs[k] = row
+                months_hours[month] = hrs
+            if hist_start:
+                candidates: dict[str, dict[str, float]] = {}
+                for s in DISTRICTS:
+                    for k, v in (hourly_rep.get(s) or {}).items():
+                        d = k[:10]
+                        if d >= today_iso or d < hist_start or v is None:
+                            continue
+                        candidates.setdefault(k, {})[s] = _nonneg(v)
+                for k, vals in candidates.items():
+                    hrs = months_hours.setdefault(k[:7], {})
+                    row = hrs.setdefault(k, {})
+                    for s, v in vals.items():
+                        if row.get(s) is None:
+                            row[s] = v
+            current_month_h = today_iso[:7]
+            for month in sorted(months_hours):
+                hrs = {k: months_hours[month][k] for k in sorted(months_hours[month])}
+                if not hrs:
+                    continue  # 不创建空的小时月文件（没有数据就不造假文件）
+                had = month in existing_h
+                old_hrs = existing_h.get(month, {}).get("hours") if had else None
+                if had and old_hrs == hrs and month != current_month_h:
+                    continue
+                obj = {
+                    "schema": HOURLY_SCHEMA,
+                    "month": month,
+                    "updated_at": generated_at,
+                    "run_time": run_time,
+                    "timezone": cfg.general.get("timezone", "Asia/Shanghai"),
+                    "units": "mm",
+                    "districts": DISTRICTS,
+                    "series": hourly_meta,
+                    "hours": hrs,
+                }
+                _write_json_atomic(out_dir / f"rain_hourly_{month}.json", obj)
+                hourly_written.append(f"rain_hourly_{month}.json")
+
+            h_month_files = sorted(p.name for p in out_dir.glob("rain_hourly_????-??.json"))
+            h_months_map = {}
+            for name in h_month_files:
+                m = _HOURLY_MONTH_RE.match(name)
+                if m:
+                    h_months_map[m.group(1)] = f"data/{name}"
+            all_hist_hours: list[str] = []
+            for obj in _read_hourly_month_files(out_dir).values():
+                all_hist_hours.extend(k for k in (obj.get("hours") or {}) if k[:10] < today_iso)
+            hourly_section = {
+                "latest": ("data/rain_hourly_latest.json"
+                           if (out_dir / "rain_hourly_latest.json").exists() else None),
+                "months": h_months_map,
+                "history_coverage": ({"start": min(all_hist_hours), "end": max(all_hist_hours)}
+                                     if all_hist_hours else {"start": None, "end": None}),
+                "forecast_coverage": {"start": h_start, "end": h_end},
+            }
+
     manifest = {
         "schema": SCHEMA,
         "generated_at": generated_at,
@@ -278,11 +428,19 @@ def write_rain_interface(cfg: Config, report: dict) -> dict:
         "history_coverage": history_coverage,
         "forecast_coverage": {"start": forecast_start, "end": forecast_end},
     }
+    if hourly_section is not None:
+        manifest["hourly"] = hourly_section
+    elif isinstance(old_manifest.get("hourly"), dict):
+        # 本次无小时数据：保留上一版 manifest 的 hourly 段（对应旧小时文件仍在）
+        manifest["hourly"] = old_manifest["hourly"]
     _write_json_atomic(out_dir / "rain_manifest.json", manifest)
+    written.extend(hourly_written)
     written.extend(["rain_latest.json", "rain_manifest.json"])
-    LOG.info("雨量接口 JSON 已更新：%s（latest %d 天：%s~%s；历史 %d 天）",
-             "、".join(written), len(latest_days), forecast_start, forecast_end, len(all_hist_dates))
+    LOG.info("雨量接口 JSON 已更新：%s（latest %d 天：%s~%s；历史 %d 天；小时文件 %d 个）",
+             "、".join(written), len(latest_days), forecast_start, forecast_end,
+             len(all_hist_dates), len(hourly_written))
     return {"skipped": False, "written": written, "latest_days": len(latest_days),
             "history_days": len(all_hist_dates), "history_coverage": history_coverage,
             "forecast_coverage": {"start": forecast_start, "end": forecast_end},
+            "hourly_written": hourly_written, "hourly": hourly_section,
             "dir": str(out_dir)}
