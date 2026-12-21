@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-22T00:00",
+  "run_time": "2026-12-22T00:25",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -923,7 +923,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-22T00:00",
+    "fetched_at": "2026-12-22T00:25",
     "errors": [],
     "districts": {
       "从化": {
@@ -1023,7 +1023,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-22T00:00",
+      "fetched_at": "2026-12-22T00:25",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -1031,11 +1031,11 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-22T00:00",
+      "fetched_at": "2026-12-22T00:25",
       "errors": []
     },
     "grid": {
-      "fetched_at": "2026-12-22T00:00",
+      "fetched_at": "2026-12-22T00:25",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
