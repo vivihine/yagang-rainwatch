@@ -232,6 +232,17 @@ def _official_map(chinawx: dict | None) -> dict[str, dict]:
     return out
 
 
+def _point_hourly(series: dict[str, list]) -> dict:
+    """单点逐小时（多模式中位数）{datetime: mm}；缺失小时不补、负值按 0。"""
+    per_hour: dict[datetime, list[float]] = {}
+    for model, pairs in series.items():
+        for t, mm in pairs:
+            if mm is None:
+                continue
+            per_hour.setdefault(t, []).append(max(0.0, float(mm)))
+    return {t: max(0.0, median(vals)) for t, vals in per_hour.items() if vals}
+
+
 def build_report(cfg: Config, now: datetime, openmeteo: dict, qweather: dict | None,
                  chinawx: dict | None = None, grid_series: dict | None = None) -> dict:
     """组装包含展示所需全部字段的报告字典（JSON 可序列化）。"""
@@ -479,6 +490,31 @@ def build_report(cfg: Config, now: datetime, openmeteo: dict, qweather: dict | N
             "overall_concern": overall_concern,
         }
 
+    # 小时雨量（V3 小时接口）：花都/白云 = 区级控制点逐小时（三模式中位数）均值；
+    # 西南涌 = 同一 Open-Meteo 格点逐小时（三模式中位数）。与日雨量同源，但小时与日雨量日界可能不同。
+    hourly_out: dict[str, dict[str, float]] = {"花都": {}, "白云": {}, "西南涌": {}}
+    point_hourly = {p["id"]: _point_hourly(openmeteo.get("series", {}).get(p["id"], {}))
+                    for p in cfg.points}
+    for district in ("花都", "白云"):
+        pids = [p["id"] for p in cfg.points if p["district"] == district]
+        if not pids:
+            continue
+        hours = sorted({t for pid in pids for t in point_hourly[pid]})
+        for t in hours:
+            vals = [point_hourly[pid][t] for pid in pids if t in point_hourly[pid]]
+            if vals:
+                hourly_out[district][t.strftime("%Y-%m-%d %H:00")] = round(max(0.0, sum(vals) / len(vals)), 1)
+    if grid_series and (grid_series.get("series") or {}):
+        gmaps = list(getattr(cfg, "grid_points", []) or []) or [dict(_GRID_META_DEFAULT)]
+        for meta in gmaps:
+            if meta.get("name") != "西南涌":
+                continue
+            gser = ((grid_series.get("series") or {}).get(meta.get("id"))
+                    or (grid_series.get("series") or {}).get(meta.get("name")))
+            if gser:
+                for t, mm in _point_hourly(gser).items():
+                    hourly_out["西南涌"][t.strftime("%Y-%m-%d %H:00")] = round(max(0.0, mm), 1)
+
     # 双源一致性总结
     if not peer_daily or not qw_raw:
         agreement = {"status": "single", "summary": "单数据源（无对比源）",
@@ -521,6 +557,7 @@ def build_report(cfg: Config, now: datetime, openmeteo: dict, qweather: dict | N
         "points": points_out,
         "grid": grid_out,
         "forecast_ext": forecast_ext,
+        "hourly": hourly_out,
         "warnings": warnings,
         "chinawx": {
             "enabled": bool(chinawx and chinawx.get("enabled", True)),
