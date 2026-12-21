@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-22T00:25",
+  "run_time": "2026-12-22T01:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -116,14 +116,14 @@
         },
         {
           "hours": 72,
-          "mm": 2.0,
+          "mm": 2.1,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "太平场镇",
-            "mm": 2.2
+            "mm": 2.4
           }
         },
         {
@@ -260,14 +260,14 @@
         },
         {
           "hours": 72,
-          "mm": 2.7,
+          "mm": 2.9,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
-            "name": "大坳",
-            "mm": 2.9
+            "name": "花都城区",
+            "mm": 3.1
           }
         },
         {
@@ -399,19 +399,19 @@
           "concern": "无",
           "max_point": {
             "name": "李溪坝",
-            "mm": 0.0
+            "mm": 0.1
           }
         },
         {
           "hours": 72,
-          "mm": 2.8,
+          "mm": 3.0,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
-            "name": "白云河口",
-            "mm": 2.9
+            "name": "李溪坝",
+            "mm": 3.1
           }
         },
         {
@@ -493,7 +493,7 @@
       },
       "rolling": {
         "24": 0.0,
-        "72": 2.2,
+        "72": 2.4,
         "120": 4.8
       }
     },
@@ -518,7 +518,7 @@
       },
       "rolling": {
         "24": 0.0,
-        "72": 2.2,
+        "72": 2.4,
         "120": 3.5
       }
     },
@@ -567,7 +567,7 @@
         "2026-12-26": "无雨"
       },
       "rolling": {
-        "24": 0.0,
+        "24": 0.1,
         "72": 2.6,
         "120": 3.4
       }
@@ -593,7 +593,7 @@
       },
       "rolling": {
         "24": 0.2,
-        "72": 2.6,
+        "72": 3.1,
         "120": 7.1
       }
     },
@@ -617,8 +617,8 @@
         "2026-12-26": "无雨"
       },
       "rolling": {
-        "24": 0.0,
-        "72": 2.6,
+        "24": 0.1,
+        "72": 3.1,
         "120": 4.8
       }
     },
@@ -923,7 +923,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-22T00:25",
+    "fetched_at": "2026-12-22T01:00",
     "errors": [],
     "districts": {
       "从化": {
@@ -1023,7 +1023,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-22T00:25",
+      "fetched_at": "2026-12-22T01:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -1031,11 +1031,11 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-22T00:25",
+      "fetched_at": "2026-12-22T01:00",
       "errors": []
     },
     "grid": {
-      "fetched_at": "2026-12-22T00:25",
+      "fetched_at": "2026-12-22T01:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
