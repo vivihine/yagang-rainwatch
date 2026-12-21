@@ -42,6 +42,11 @@ CHINAWX_DEFAULTS = {
     "city_ids": {"从化": "101280103", "花都": "101280105", "白云": "101280110"},
 }
 
+GRID_DEFAULTS = [
+    {"id": "XN-01", "name": "西南涌", "lat": 23.24, "lon": 113.15,
+     "note": "佛山南海和顺大桥附近", "day_definition": "00:00-24:00"},
+]
+
 ALERT_DEFAULTS = {
     "event_min_level": "中雨",
     "event_jump_mm": 10.0,
@@ -108,6 +113,27 @@ class Config:
         self.districts = list(dict.fromkeys(p["district"] for p in self.points))
         if not self.districts:
             raise ValueError("配置里没有任何预报点位")
+        self.grid_points = self._resolve_grid_points()
+
+    def _resolve_grid_points(self) -> list[dict]:
+        """独立格点系列（非行政区），用于西南涌等；默认西南涌 23.24N,113.15E。"""
+        items = self.raw.get("grid_points") or GRID_DEFAULTS
+        out: list[dict] = []
+        for idx, item in enumerate(items):
+            try:
+                lat, lon = float(item["lat"]), float(item["lon"])
+            except (KeyError, TypeError, ValueError):
+                LOG.warning("grid_points[%d] 坐标无效，跳过", idx)
+                continue
+            out.append({
+                "id": str(item.get("id") or f"G{idx + 1:02d}"),
+                "name": str(item.get("name") or f"格点{idx + 1}"),
+                "lat": lat,
+                "lon": lon,
+                "note": str(item.get("note") or ""),
+                "day_definition": str(item.get("day_definition") or "00:00-24:00"),
+            })
+        return out
 
     # ---------------- 点位 ----------------
     def _resolve_points(self) -> list[dict]:
@@ -254,5 +280,8 @@ class Config:
         return self.data_dir / "state.json"
 
     def summary(self) -> str:
-        return (f"{len(self.points)} 个点位 / {len(self.districts)} 个区（{'、'.join(self.districts)}）/ "
+        text = (f"{len(self.points)} 个点位 / {len(self.districts)} 个区（{'、'.join(self.districts)}）/ "
                 f"{self.general['forecast_days']} 天逐日 · 滚动 {self.general['rolling_hours']}h")
+        if getattr(self, "grid_points", None):
+            text += "；格点：" + "、".join(g["name"] for g in self.grid_points)
+        return text
