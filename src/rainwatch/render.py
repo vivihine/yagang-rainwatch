@@ -348,7 +348,7 @@ def render_dashboard(report: dict, history: list[dict], cfg: Config) -> str:
 
     qw_rows = []
     official_map = (report.get("chinawx") or {}).get("districts") or {}
-    if report.get("sources", {}).get("qweather") or official_map:
+    if report.get("sources", {}).get("qweather") or official_map or grid_names:
         for district in order:
             cells = []
             for date, day in zip(report["days"], report["districts"][district]["daily"]):
@@ -372,6 +372,16 @@ def render_dashboard(report: dict, history: list[dict], cfg: Config) -> str:
                 cells.append(f'<td class="{cls}"><b>{_fmt_mm(value)}</b> / {official_cell} / '
                              f'<small>{_fmt_mm(peer)}</small>{diff_txt}</td>')
             qw_rows.append(f"<tr><td class='date'>{html_mod.escape(district)}</td>{''.join(cells)}</tr>")
+        # 西南涌等格点系列：只有 Open-Meteo 单点格点（无官方等级/和风校验），单列一行并注明
+        for gname in grid_names:
+            g = grid_map[gname]
+            gcells = []
+            for date in report["days"]:
+                mm = (g.get("daily") or {}).get(date)
+                gcells.append(f'<td><b>{_fmt_mm(mm)}</b><br><small class="muted">仅格点</small></td>')
+            qw_rows.append(
+                f"<tr><td class='date'>{html_mod.escape(gname)}<br>"
+                f"<span class='muted'>（格点）</span></td>{''.join(gcells)}</tr>")
 
     warn_html = "".join(
         f'<li><b>{html_mod.escape(str(w.get("title") or ""))}</b>'
@@ -494,6 +504,7 @@ footer {{ margin:28px 0 8px; color:#9aa4b2; font-size:11px; text-align:center; }
 <h2>{html_mod.escape(compare_title)}</h2>
 <table><thead><tr><th>区</th>{''.join(f'<th>{day_label(d)}</th>' for d in report['days'])}</tr></thead>
 <tbody>{''.join(qw_rows) or '<tr><td colspan="6" class="muted">无对比源数据（仅单源）</td></tr>'}</tbody></table>
+<p class="muted">对比说明：区级行 = Open-Meteo 主值 / 中国天气网官方等级 / 和风天气校验值（差 = 主值−和风）；西南涌行为 Open-Meteo 单点格点值（气象日 00–24，仅格点，无官方等级与和风校验）。</p>
 {err_html}
 <h2>控制点明细（滚动累计，单位 mm）</h2>
 <table><thead><tr><th>控制点</th><th>区</th><th>河段</th>{''.join(f'<th>{h//24}天</th>' for h in horizons)}</tr></thead>
