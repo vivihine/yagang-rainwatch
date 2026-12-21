@@ -231,6 +231,7 @@ class TestRenderGrid(unittest.TestCase):
             self.assertIn("西南涌", html)
             self.assertIn("气象日 00:00–24:00", html)
             self.assertIn("格点", html)
+            self.assertIn("仅格点", html)
             self.assertIn("<th>西南涌", html)
             rows = render._forecast_rows(report, cfg)
             kinds = {r[1] for r in rows}
