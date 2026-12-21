@@ -177,7 +177,8 @@ def handler(event, context):
 
 | 文件 | 说明 |
 |---|---|
-| `docs/index.html` | 网页看板（GitHub Pages） |
+| `docs/index.html` | 网页看板（GitHub Pages，含西南涌格点列） |
+| `docs/data/rain_latest.json` / `rain_YYYY-MM.json` / `rain_manifest.json` | 雨量数据接口 V3（外部看板读取） |
 | `docs/latest.json` | 最近一次运行的完整报告 |
 | `data/history/YYYY-MM.jsonl` | 每次运行一行，可回溯 |
 | `data/csv/yagang_rain_forecast.csv` | 预报留档（区级/点位、逐日/滚动，字段见下） |
@@ -192,6 +193,25 @@ def handler(event, context):
 - 下载方法：打开文件页 → **Download raw file** → Excel 打开（带 BOM，中文不乱码）；看板底部也有「历史数据下载」入口。
 
 CSV 字段：`run_time, kind, target, district, point_id, point_name, mm, level, concern, spread_mm, qweather_mm, agreement`。
+
+### 6.1 雨量数据接口（V3，供外部鸦岗数据看板读取）
+
+在看板同一批生成流程里，额外写出轻量静态 JSON 到 `docs/data/`（Pages 根下的 `data/`）：
+
+- `https://vivihine.github.io/yagang-rainwatch/data/rain_manifest.json` —— 索引（最新/月文件路径与覆盖范围）
+- `https://vivihine.github.io/yagang-rainwatch/data/rain_latest.json` —— 最新 run 的今天及未来 15 天（今天..今天+14）
+- `https://vivihine.github.io/yagang-rainwatch/data/rain_YYYY-MM.json` —— 月度历史（只含当天之前的已完成日期，写入后不再改动）
+
+要点：
+- `districts` 固定顺序：**花都、白云、西南涌**；从化不进入接口的 `days`；
+- **西南涌** = Open-Meteo 格点 **23.24N, 113.15E**（佛山南海和顺大桥附近；`config.toml` 的 `[[grid_points]]`），日定义 **00:00–24:00（气象日）**，独立计算，不混入区级面雨量；
+- **花都、白云** = rainwatch 区级面雨量（Open-Meteo 三模式中位数，水文日 08:00–次日 08:00）；
+- 因水文日需要“次日 08:00”的数据，Open-Meteo 逐小时最多 16 天，`rain_latest` 覆盖今天起 **15 天**（今天..今天+14）；
+- 负雨量统一按 0 处理（抓取解析 / 计算 / 接口输出多道兜底，并写 WARNING 日志）；
+- 写文件采用“临时文件 + JSON 校验 + 原子替换”；抓取失败或缺西南涌格点数据时**保留上一版 JSON**，不写空文件/半成品；
+- 月度历史一经写入不再改动，只为新完成的日期补充；历史覆盖以 `rain_manifest.json` 的 `history_coverage` 为准（当前从 **2026-11-01** 起，受 rainwatch 历史留档限制，不补假数据）；
+- 看板页面同时新增 **西南涌** 列（逐日表）与 **西南涌（格点）** 滚动累计卡片，并标注其 00–24 口径；
+- CSV 同步追加 `kind=grid_daily` / `grid_rolling` 行（`district=西南涌`、`point_id=XN-01`），只写入“今天及未来”的格点预报行。
 其中 `kind` 为 `daily`（区级逐日）、`rolling`（区级滚动累计）、`point_daily`/`point_rolling`（点位），可直接与断面水质数据按 `district/日期` 关联做“降雨—水质响应”分析。
 
 ## 7. 提醒规则
