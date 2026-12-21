@@ -212,6 +212,26 @@ CSV 字段：`run_time, kind, target, district, point_id, point_name, mm, level,
 - 月度历史一经写入不再改动，只为新完成的日期补充；历史覆盖以 `rain_manifest.json` 的 `history_coverage` 为准（当前从 **2026-11-01** 起，受 rainwatch 历史留档限制，不补假数据）；
 - 看板页面同时新增 **西南涌** 列（逐日表）与 **西南涌（格点）** 滚动累计卡片，并标注其 00–24 口径；
 - CSV 同步追加 `kind=grid_daily` / `grid_rolling` 行（`district=西南涌`、`point_id=XN-01`），只写入“今天及未来”的格点预报行。
+
+### 6.2 小时雨量接口（V3-hourly，2026-12-21 新增）
+
+在日雨量接口基础上新增（同样生成在 `docs/data/`，不改变日雨量接口的任何字段）：
+
+- `https://vivihine.github.io/yagang-rainwatch/data/rain_hourly_latest.json` —— 今天 00:00 至今天+15 23:00（16 天 × 24 小时，384 条）
+- `https://vivihine.github.io/yagang-rainwatch/data/rain_hourly_2026-11.json` / `rain_hourly_2026-12.json` —— 月度历史小时（只含当天之前已完成日期）
+- `rain_manifest.json` 增加 `hourly` 段（latest / months / history_coverage / forecast_coverage），原字段不变。
+
+口径与特性：
+- `schema = yagang-rain-v3-hourly`；时间键 `YYYY-MM-DD HH:00`（Asia/Shanghai）；`hour_definition = HH:00-HH+1:00`；
+- 系列固定 **花都 / 白云 / 西南涌**（无从化）：
+  - 花都/白云 = rainwatch 区级面雨量的小时版（区内 3 控制点 × Open-Meteo 三模式中位数，逐小时取点值再平均）；
+  - 西南涌 = 同一 Open-Meteo 格点 23.24N, 113.15E 的逐小时（三模式中位数）；
+- 缺失小时直接省略（三区全缺则整条省略，部分缺只保留已有区，不插值、不补零）；负值按 0（抓取解析处已 clamp 并写 WARNING）；
+- 历史小时写入后不再改动（只补缺失小时）；当前月每次更新 `updated_at`；无数据不创建空月文件；
+- 小时与日雨量日界不同（区级 08–08 水文日 / 西南涌 00–24），`series` 内同时标注 `hour_definition` 与 `day_definition`，不强行相等；
+- 历史小时覆盖从 **2026-11-01 00:00** 起（Open-Meteo past_days=60 与 rainwatch 日雨量历史起点对齐；manifest 如实写覆盖范围，不伪造更早数据；月文件随运行逐月累积）；
+- 小时序列仅用于生成 `rain_hourly_*.json`，不写入 history/latest.json，避免历史存档膨胀；
+- 写文件仍是“临时文件 + 校验 + 原子替换”；抓取失败/无小时数据时保留旧小时文件，manifest 保留上一版 `hourly` 段。
 其中 `kind` 为 `daily`（区级逐日）、`rolling`（区级滚动累计）、`point_daily`/`point_rolling`（点位），可直接与断面水质数据按 `district/日期` 关联做“降雨—水质响应”分析。
 
 ## 7. 提醒规则
