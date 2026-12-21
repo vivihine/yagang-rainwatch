@@ -12,6 +12,7 @@ from pathlib import Path
 from .config import Config
 from .util import write_json
 from .compute import concern_rank, level_rank
+from . import interface as rain_interface
 
 LOG = logging.getLogger("rainwatch.render")
 
@@ -300,6 +301,8 @@ def render_dashboard(report: dict, history: list[dict], cfg: Config) -> str:
     horizons = cfg.general["rolling_hours"]
     label_h = "/".join(f"{h//24}天" for h in horizons)
     order = _display_order(cfg)
+    grid_map = report.get("grid") or {}
+    grid_names = list(grid_map.keys())
 
     cards = []
     for district in order:
@@ -315,6 +318,18 @@ def render_dashboard(report: dict, history: list[dict], cfg: Config) -> str:
   <div class="card-foot">过程关注：{_badge(data.get("overall_concern"), CONCERN_COLORS)}</div>
   {_sparkline(history, district, cfg, horizons[0])}
 </div>""")
+    for gname in grid_names:
+        g = grid_map[gname]
+        groll = g.get("rolling") or {}
+        cells = "".join(
+            f'<div class="metric"><div class="k">{h // 24}天</div>'
+            f'<div class="v">{_fmt_mm(groll.get(h) if isinstance(groll, dict) else groll.get(str(h)))}<small>mm</small></div></div>'
+            for h in horizons)
+        cards.append(f"""<div class="card">
+  <div class="card-title">{html_mod.escape(gname)}<span class="muted">（格点）</span></div>
+  <div class="metrics">{cells}</div>
+  <div class="card-foot">Open-Meteo 格点 {float(g.get('lat', 0)):.2f}N, {float(g.get('lon', 0)):.2f}E · 气象日 00–24</div>
+</div>""")
 
     day_rows = []
     for idx, date in enumerate(report["days"]):
@@ -324,6 +339,11 @@ def render_dashboard(report: dict, history: list[dict], cfg: Config) -> str:
             max_point = day.get("max_point") or {}
             tip = f' title="局部最大：{html_mod.escape(str(max_point.get("name") or ""))} {_fmt_mm(max_point.get("mm"))}mm"'
             cells.append(f'<td{tip}>{_fmt_mm(day.get("mm"))}<br>{_badge(day.get("level"), LEVEL_COLORS)}</td>')
+        for gname in grid_names:
+            g = grid_map[gname]
+            mm = (g.get("daily") or {}).get(date)
+            level = (g.get("daily_level") or {}).get(date)
+            cells.append(f"<td>{_fmt_mm(mm)}<br>{_badge(level, LEVEL_COLORS)}</td>")
         day_rows.append(f"<tr><td class='date'>{day_label(date)}</td>{''.join(cells)}</tr>")
 
     qw_rows = []
@@ -411,6 +431,16 @@ def render_dashboard(report: dict, history: list[dict], cfg: Config) -> str:
                      f' · <a href="{base}">项目仓库</a>')
     advice = build_advice(report, cfg)
     advice_html = "".join(f"<li>{html_mod.escape(line)}</li>" for line in advice.split("\n"))
+    if grid_names:
+        daily_heading = ("逐日预报（区级：水文日 08:00–次日08:00；西南涌：气象日 00:00–24:00；单位 mm）")
+        grid_headers = "".join(
+            f'<th>{html_mod.escape(n)}<br><span class="muted">（格点）</span></th>' for n in grid_names)
+        grid_note = ("；西南涌列为 Open-Meteo 格点 23.24N, 113.15E（南海和顺大桥附近），日定义 00:00–24:00（气象日），"
+                     "与区级 08–08 水文日不同口径，独立计算")
+    else:
+        daily_heading = "逐日预报（水文日 08:00–次日08:00，单位 mm）"
+        grid_headers = ""
+        grid_note = ""
     return f"""<!DOCTYPE html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -454,10 +484,10 @@ footer {{ margin:28px 0 8px; color:#9aa4b2; font-size:11px; text-align:center; }
 <p class="muted">更新：{run_label}（北京时间） · {html_mod.escape(cfg.summary())} · 数据源：{html_mod.escape(source_desc)}</p>
 <h2>关注提示</h2><ul>{advice_html}</ul>
 <h2>官方预警</h2><ul>{warn_html}</ul>
-<h2>逐日预报（水文日 08:00–次日08:00，单位 mm）</h2>
-<table><thead><tr><th>日期</th>{''.join(f'<th>{html_mod.escape(d)}</th>' for d in order)}</tr></thead>
+<h2>{html_mod.escape(daily_heading)}</h2>
+<table><thead><tr><th>日期</th>{''.join(f'<th>{html_mod.escape(d)}</th>' for d in order)}{grid_headers}</tr></thead>
 <tbody>{''.join(day_rows)}</tbody></table>
-<p class="muted">单元格：区级面雨量（区内控制点均值）与等级；鼠标悬停可看局部最大点。</p>
+<p class="muted">单元格：区级面雨量（区内控制点均值）与等级；鼠标悬停可看局部最大点{grid_note}。</p>
 {note_html}{official_note_html}
 <h2>滚动累计（距当前 1/3/5天的累计量，单位 mm）</h2>
 <div class="cards">{''.join(cards)}</div>
@@ -518,6 +548,20 @@ def _forecast_rows(report: dict, cfg: Config) -> list[list]:
         for hours, mm in point.get("rolling", {}).items():
             rows.append([run, "point_rolling", f"{hours}h", point["district"], pid,
                          point["name"], mm, "", "", "", "", ""])
+    # 独立格点系列（西南涌）：只把“今天及未来”的逐日与滚动写入 CSV；历史由 rain_*.json 保存
+    run_date = report["run_time"][:10]
+    for gname, g in (report.get("grid") or {}).items():
+        gid = str(g.get("id") or "")
+        for date, mm in (g.get("daily") or {}).items():
+            if date < run_date:
+                continue
+            rows.append([run, "grid_daily", date, gname, gid, gname,
+                         None if mm is None else max(0.0, round(float(mm), 1)),
+                         (g.get("daily_level") or {}).get(date), "", "", "", ""])
+        for hours, mm in (g.get("rolling") or {}).items():
+            rows.append([run, "grid_rolling", f"{hours}h", gname, gid, gname,
+                         None if mm is None else max(0.0, round(float(mm), 1)),
+                         "", "", "", "", ""])
     return rows
 
 
@@ -557,16 +601,23 @@ def write_alert_csv(now_iso: str, push_kind: str, events: list[dict],
 
 
 def write_outputs(report: dict, history: list[dict], cfg: Config) -> dict:
-    """写历史、CSV、latest.json、看板 HTML，返回各路径。"""
+    """写历史、CSV、latest.json、看板 HTML 与 rain_*.json 接口，返回各路径。"""
     history_path = write_history(report, cfg.data_dir / "history")
     forecast_csv = write_forecast_csv(report, cfg, cfg.data_dir / "csv")
     cfg.docs_dir.mkdir(parents=True, exist_ok=True)
     write_json(cfg.docs_dir / "latest.json", report)
     dashboard_path = cfg.docs_dir / "index.html"
     dashboard_path.write_text(render_dashboard(report, history, cfg), encoding="utf-8")
-    return {
+    result = {
         "history": history_path,
         "forecast_csv": forecast_csv,
         "dashboard": dashboard_path,
         "latest_json": cfg.docs_dir / "latest.json",
     }
+    # 雨量数据接口（V3）：抓取失败/数据缺失时内部会跳过并保留旧文件
+    try:
+        result["rain_interface"] = rain_interface.write_rain_interface(cfg, report)
+    except Exception as exc:  # noqa: BLE001 - 接口失败不破坏其他产物，旧 JSON 保留
+        LOG.exception("雨量接口 JSON 生成失败（保留上一版）：%s", exc)
+        result["rain_interface"] = {"skipped": True, "reason": str(exc)[:200]}
+    return result
