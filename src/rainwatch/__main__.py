@@ -110,6 +110,14 @@ def main(argv=None) -> int:
         else:
             raise
 
+    # 独立格点系列（西南涌等；气象日 00–24；失败不阻断主流程，接口 JSON 将保留上一版）
+    grid_data = None
+    if getattr(cfg, "grid_points", None):
+        try:
+            grid_data = openmeteo.fetch_grid(cfg, now, retries=2 if primary_is_qw else 4)
+        except Exception as exc:  # noqa: BLE001
+            LOG.warning("Open-Meteo 格点（西南涌）获取失败，本次看板/接口 JSON 不含格点更新（保留旧接口文件）：%s", exc)
+
     # 中国天气网官方等级（仅文本，失败不影响主流程）
     chinawx_data = None
     if cfg.chinawx_enabled:
@@ -119,9 +127,10 @@ def main(argv=None) -> int:
             LOG.warning("中国天气网官方预报获取失败：%s", exc)
 
     # 2) 计算
-    report = compute.build_report(cfg, now, om_data, qw_data, chinawx_data)
-    LOG.info("计算完成：%s；官方等级校验 %d 项",
-             report["agreement"].get("summary"), len(report.get("official_events") or []))
+    report = compute.build_report(cfg, now, om_data, qw_data, chinawx_data, grid_data)
+    LOG.info("计算完成：%s；官方等级校验 %d 项；格点 %s",
+             report["agreement"].get("summary"), len(report.get("official_events") or []),
+             "、".join((report.get("grid") or {}).keys()) or "无")
 
     # 3) 提醒判断
     state = alerts.load_state(cfg.state_path)
