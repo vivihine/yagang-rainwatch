@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-23T00:00",
+  "run_time": "2026-12-23T01:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -207,7 +207,7 @@
             "mm": 0.4,
             "level": "小雨"
           },
-          "peer_mm": 1.7,
+          "peer_mm": 0.8,
           "agreement": "一致",
           "official_level": "小雨",
           "official_text": "小雨转多云"
@@ -351,7 +351,7 @@
             "mm": 0.3,
             "level": "小雨"
           },
-          "peer_mm": 1.4,
+          "peer_mm": 1.0,
           "agreement": "一致",
           "official_level": "小雨",
           "official_text": "小雨转多云"
@@ -923,7 +923,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-23T00:00",
+    "fetched_at": "2026-12-23T01:00",
     "errors": [],
     "districts": {
       "从化": {
@@ -1023,7 +1023,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-23T00:00",
+      "fetched_at": "2026-12-23T01:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -1031,11 +1031,11 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-23T00:00",
+      "fetched_at": "2026-12-23T01:00",
       "errors": []
     },
     "grid": {
-      "fetched_at": "2026-12-23T00:00",
+      "fetched_at": "2026-12-23T01:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
