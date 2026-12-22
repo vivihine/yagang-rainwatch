@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-22T17:00",
+  "run_time": "2026-12-22T17:28",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -925,12 +925,12 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-22T17:00",
+    "fetched_at": "2026-12-22T17:28",
     "errors": [],
     "districts": {
       "从化": {
         "2026-12-22": {
-          "text": "多云转阴",
+          "text": "阴",
           "level": "无雨"
         },
         "2026-12-23": {
@@ -954,13 +954,13 @@
           "level": "无雨"
         },
         "2026-12-28": {
-          "text": "多云转小雨",
-          "level": "小雨"
+          "text": "多云",
+          "level": "无雨"
         }
       },
       "花都": {
         "2026-12-22": {
-          "text": "多云转小雨",
+          "text": "小雨",
           "level": "小雨"
         },
         "2026-12-23": {
@@ -984,8 +984,8 @@
           "level": "无雨"
         },
         "2026-12-28": {
-          "text": "多云转小雨",
-          "level": "小雨"
+          "text": "多云",
+          "level": "无雨"
         }
       },
       "白云": {
@@ -1014,8 +1014,8 @@
           "level": "无雨"
         },
         "2026-12-28": {
-          "text": "多云转小雨",
-          "level": "小雨"
+          "text": "多云",
+          "level": "无雨"
         }
       }
     }
@@ -1025,7 +1025,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-22T17:00",
+      "fetched_at": "2026-12-22T17:28",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -1033,11 +1033,11 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-22T17:00",
+      "fetched_at": "2026-12-22T17:28",
       "errors": []
     },
     "grid": {
-      "fetched_at": "2026-12-22T17:00",
+      "fetched_at": "2026-12-22T17:28",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
