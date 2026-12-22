@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-22T11:00",
+  "run_time": "2026-12-22T12:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -255,7 +255,7 @@
           "concern": "无",
           "max_point": {
             "name": "花都城区",
-            "mm": 0.3
+            "mm": 0.5
           }
         },
         {
@@ -592,7 +592,7 @@
         "2026-12-27": "无雨"
       },
       "rolling": {
-        "24": 0.3,
+        "24": 0.5,
         "72": 1.8,
         "120": 1.8
       }
@@ -617,7 +617,7 @@
         "2026-12-27": "无雨"
       },
       "rolling": {
-        "24": 0.2,
+        "24": 0.3,
         "72": 1.4,
         "120": 1.7
       }
@@ -925,7 +925,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-22T11:00",
+    "fetched_at": "2026-12-22T12:00",
     "errors": [],
     "districts": {
       "从化": {
@@ -954,7 +954,7 @@
           "level": "无雨"
         },
         "2026-12-28": {
-          "text": "晴转小雨",
+          "text": "多云转小雨",
           "level": "小雨"
         }
       },
@@ -984,7 +984,7 @@
           "level": "无雨"
         },
         "2026-12-28": {
-          "text": "晴转小雨",
+          "text": "多云转小雨",
           "level": "小雨"
         }
       },
@@ -1014,7 +1014,7 @@
           "level": "无雨"
         },
         "2026-12-28": {
-          "text": "晴转小雨",
+          "text": "多云转小雨",
           "level": "小雨"
         }
       }
@@ -1025,7 +1025,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-22T11:00",
+      "fetched_at": "2026-12-22T12:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -1033,11 +1033,11 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-22T11:00",
+      "fetched_at": "2026-12-22T12:00",
       "errors": []
     },
     "grid": {
-      "fetched_at": "2026-12-22T11:00",
+      "fetched_at": "2026-12-22T12:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
