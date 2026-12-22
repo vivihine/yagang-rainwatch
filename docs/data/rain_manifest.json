@@ -1,7 +1,7 @@
 {
  "schema": "yagang-rain-v3",
- "generated_at": "2026-12-22T23:00:57+08:00",
- "run_time": "2026-12-22T23:00",
+ "generated_at": "2026-12-23T00:00:59+08:00",
+ "run_time": "2026-12-23T00:00",
  "latest": "data/rain_latest.json",
  "months": {
   "2026-11": "data/rain_2026-11.json",
@@ -9,11 +9,11 @@
  },
  "history_coverage": {
   "start": "2026-11-01",
-  "end": "2026-12-21"
+  "end": "2026-12-22"
  },
  "forecast_coverage": {
-  "start": "2026-12-22",
-  "end": "2027-01-05"
+  "start": "2026-12-23",
+  "end": "2027-01-06"
  },
  "hourly": {
   "latest": "data/rain_hourly_latest.json",
@@ -23,11 +23,11 @@
   },
   "history_coverage": {
    "start": "2026-11-01 00:00",
-   "end": "2026-12-21 23:00"
+   "end": "2026-12-22 23:00"
   },
   "forecast_coverage": {
-   "start": "2026-12-22 00:00",
-   "end": "2027-01-06 23:00"
+   "start": "2026-12-23 00:00",
+   "end": "2027-01-07 14:00"
   }
  }
 }
