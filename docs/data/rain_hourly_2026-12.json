@@ -1,8 +1,8 @@
 {
  "schema": "yagang-rain-v3-hourly",
  "month": "2026-12",
- "updated_at": "2026-12-23T22:00:50+08:00",
- "run_time": "2026-12-23T22:00",
+ "updated_at": "2026-12-23T22:29:09+08:00",
+ "run_time": "2026-12-23T22:29",
  "timezone": "Asia/Shanghai",
  "units": "mm",
  "districts": [
