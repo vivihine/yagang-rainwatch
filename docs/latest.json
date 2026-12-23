@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-24T06:00",
+  "run_time": "2026-12-24T07:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -392,14 +392,14 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 1.4,
+          "mm": 1.5,
           "level": "小雨",
           "level_kind": "24h累计",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "白云河口",
-            "mm": 1.7
+            "mm": 1.8
           }
         },
         {
@@ -642,7 +642,7 @@
         "2026-12-28": "小雨"
       },
       "rolling": {
-        "24": 1.7,
+        "24": 1.8,
         "72": 1.9,
         "120": 1.9
       }
@@ -667,7 +667,7 @@
         "2026-12-28": "小雨"
       },
       "rolling": {
-        "24": 1.7,
+        "24": 1.8,
         "72": 1.9,
         "120": 1.9
       }
@@ -839,7 +839,7 @@
         "2027-01-08": "无雨"
       },
       "rolling": {
-        "24": 1.7,
+        "24": 1.8,
         "72": 1.9,
         "120": 2.1
       }
@@ -925,7 +925,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-24T06:00",
+    "fetched_at": "2026-12-24T07:00",
     "errors": [
       "从化: HTTP Error 403: Forbidden",
       "花都: HTTP Error 403: Forbidden",
@@ -938,7 +938,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-24T06:00",
+      "fetched_at": "2026-12-24T07:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -946,11 +946,11 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-24T06:00",
+      "fetched_at": "2026-12-24T07:00",
       "errors": []
     },
     "grid": {
-      "fetched_at": "2026-12-24T06:00",
+      "fetched_at": "2026-12-24T07:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
