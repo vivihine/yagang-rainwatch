@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-23T14:42",
+  "run_time": "2026-12-23T15:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -399,12 +399,12 @@
           "concern": "无",
           "max_point": {
             "name": "李溪坝",
-            "mm": 0.4
+            "mm": 0.5
           }
         },
         {
           "hours": 72,
-          "mm": 0.6,
+          "mm": 0.5,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
@@ -416,7 +416,7 @@
         },
         {
           "hours": 120,
-          "mm": 0.6,
+          "mm": 0.5,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
@@ -617,7 +617,7 @@
         "2026-12-28": "无雨"
       },
       "rolling": {
-        "24": 0.4,
+        "24": 0.5,
         "72": 0.9,
         "120": 0.9
       }
@@ -925,7 +925,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-23T14:42",
+    "fetched_at": "2026-12-23T15:00",
     "errors": [
       "从化: HTTP Error 403: Forbidden",
       "花都: HTTP Error 403: Forbidden",
@@ -938,7 +938,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-23T14:42",
+      "fetched_at": "2026-12-23T15:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -946,11 +946,11 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-23T14:42",
+      "fetched_at": "2026-12-23T15:00",
       "errors": []
     },
     "grid": {
-      "fetched_at": "2026-12-23T14:42",
+      "fetched_at": "2026-12-23T15:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
