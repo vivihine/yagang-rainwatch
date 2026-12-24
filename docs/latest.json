@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-24T12:00",
+  "run_time": "2026-12-24T13:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -248,7 +248,7 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 1.6,
+          "mm": 1.5,
           "level": "小雨",
           "level_kind": "24h累计",
           "max_daily_level": "小雨",
@@ -260,7 +260,7 @@
         },
         {
           "hours": 72,
-          "mm": 1.6,
+          "mm": 1.5,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "无雨",
@@ -542,9 +542,9 @@
         "2026-12-29": "小雨"
       },
       "rolling": {
-        "24": 1.0,
-        "72": 1.0,
-        "120": 1.0
+        "24": 0.9,
+        "72": 0.9,
+        "120": 0.9
       }
     },
     "HD-02": {
@@ -592,9 +592,9 @@
         "2026-12-29": "小雨"
       },
       "rolling": {
-        "24": 1.4,
-        "72": 1.4,
-        "120": 1.4
+        "24": 1.3,
+        "72": 1.3,
+        "120": 1.3
       }
     },
     "BY-01": {
@@ -839,9 +839,9 @@
         "2027-01-08": "小雨"
       },
       "rolling": {
-        "24": 0.7,
-        "72": 0.7,
-        "120": 0.7
+        "24": 0.6,
+        "72": 0.6,
+        "120": 0.6
       }
     }
   },
@@ -925,7 +925,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-24T12:00",
+    "fetched_at": "2026-12-24T13:00",
     "errors": [
       "从化: HTTP Error 403: Forbidden",
       "花都: HTTP Error 403: Forbidden",
@@ -938,7 +938,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-24T12:00",
+      "fetched_at": "2026-12-24T13:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -946,11 +946,11 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-24T12:00",
+      "fetched_at": "2026-12-24T13:00",
       "errors": []
     },
     "grid": {
-      "fetched_at": "2026-12-24T12:00",
+      "fetched_at": "2026-12-24T13:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
