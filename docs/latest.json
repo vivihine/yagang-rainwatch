@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-24T23:12",
+  "run_time": "2026-12-25T00:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -128,7 +128,7 @@
         },
         {
           "hours": 120,
-          "mm": 1.1,
+          "mm": 1.0,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
@@ -392,31 +392,31 @@
       "rolling": [
         {
           "hours": 24,
-          "mm": 1.0,
+          "mm": 0.9,
           "level": "小雨",
           "level_kind": "24h累计",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "白云河口",
-            "mm": 1.1
+            "mm": 1.0
           }
         },
         {
           "hours": 72,
-          "mm": 1.0,
+          "mm": 0.9,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "无雨",
           "concern": "无",
           "max_point": {
             "name": "白云河口",
-            "mm": 1.1
+            "mm": 1.0
           }
         },
         {
           "hours": 120,
-          "mm": 1.1,
+          "mm": 1.0,
           "level": "小雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
@@ -642,8 +642,8 @@
         "2026-12-29": "小雨"
       },
       "rolling": {
-        "24": 1.1,
-        "72": 1.1,
+        "24": 1.0,
+        "72": 1.0,
         "120": 1.1
       }
     },
@@ -667,8 +667,8 @@
         "2026-12-29": "小雨"
       },
       "rolling": {
-        "24": 1.1,
-        "72": 1.1,
+        "24": 1.0,
+        "72": 1.0,
         "120": 1.1
       }
     }
@@ -683,7 +683,6 @@
       "source": "Open-Meteo 格点 23.24N, 113.15E",
       "day_definition": "00:00-24:00",
       "daily": {
-        "2026-10-25": 0.0,
         "2026-10-26": 0.0,
         "2026-10-27": 0.0,
         "2026-10-28": 0.0,
@@ -761,7 +760,6 @@
         "2027-01-08": 0.0
       },
       "daily_level": {
-        "2026-10-25": "无雨",
         "2026-10-26": "无雨",
         "2026-10-27": "无雨",
         "2026-10-28": "无雨",
@@ -846,11 +844,6 @@
     }
   },
   "forecast_ext": {
-    "2026-12-24": {
-      "从化": 1.0,
-      "花都": 1.0,
-      "白云": 1.1
-    },
     "2026-12-25": {
       "从化": 0.2,
       "花都": 0.1,
@@ -920,12 +913,17 @@
       "从化": 0.1,
       "花都": 0.0,
       "白云": 0.1
+    },
+    "2027-01-08": {
+      "从化": 0.0,
+      "花都": 0.0,
+      "白云": 0.0
     }
   },
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-24T23:12",
+    "fetched_at": "2026-12-25T00:00",
     "errors": [
       "从化: HTTP Error 403: Forbidden",
       "花都: HTTP Error 403: Forbidden",
@@ -938,7 +936,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-24T23:12",
+      "fetched_at": "2026-12-25T00:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -946,11 +944,11 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-24T23:12",
+      "fetched_at": "2026-12-25T00:00",
       "errors": []
     },
     "grid": {
-      "fetched_at": "2026-12-24T23:12",
+      "fetched_at": "2026-12-25T00:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
