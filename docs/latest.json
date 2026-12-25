@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-25T23:18",
+  "run_time": "2026-12-26T00:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -683,7 +683,6 @@
       "source": "Open-Meteo 格点 23.24N, 113.15E",
       "day_definition": "00:00-24:00",
       "daily": {
-        "2026-10-26": 0.0,
         "2026-10-27": 0.0,
         "2026-10-28": 0.0,
         "2026-10-29": 0.1,
@@ -761,7 +760,6 @@
         "2027-01-09": 2.1
       },
       "daily_level": {
-        "2026-10-26": "无雨",
         "2026-10-27": "无雨",
         "2026-10-28": "无雨",
         "2026-10-29": "无雨",
@@ -846,11 +844,6 @@
     }
   },
   "forecast_ext": {
-    "2026-12-25": {
-      "从化": 0.4,
-      "花都": 0.1,
-      "白云": 0.3
-    },
     "2026-12-26": {
       "从化": 0.0,
       "花都": 0.0,
@@ -920,12 +913,17 @@
       "从化": 3.2,
       "花都": 2.7,
       "白云": 2.4
+    },
+    "2027-01-09": {
+      "从化": 3.1,
+      "花都": 3.3,
+      "白云": 1.8
     }
   },
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-25T23:18",
+    "fetched_at": "2026-12-26T00:00",
     "errors": [
       "从化: HTTP Error 403: Forbidden",
       "花都: HTTP Error 403: Forbidden",
@@ -938,7 +936,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-25T23:18",
+      "fetched_at": "2026-12-26T00:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -946,11 +944,11 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-25T23:18",
+      "fetched_at": "2026-12-26T00:00",
       "errors": []
     },
     "grid": {
-      "fetched_at": "2026-12-25T23:18",
+      "fetched_at": "2026-12-26T00:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
