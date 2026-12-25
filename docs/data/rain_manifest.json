@@ -1,7 +1,7 @@
 {
  "schema": "yagang-rain-v3",
- "generated_at": "2026-12-25T14:00:54+08:00",
- "run_time": "2026-12-25T14:00",
+ "generated_at": "2026-12-25T14:53:11+08:00",
+ "run_time": "2026-12-25T14:53",
  "latest": "data/rain_latest.json",
  "months": {
   "2026-11": "data/rain_2026-11.json",
