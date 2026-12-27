@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-28T03:04",
+  "run_time": "2026-12-28T04:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -266,8 +266,8 @@
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
-            "name": "白坭墟",
-            "mm": 0.2
+            "name": "大坳",
+            "mm": 0.3
           }
         },
         {
@@ -404,14 +404,14 @@
         },
         {
           "hours": 72,
-          "mm": 0.2,
+          "mm": 0.3,
           "level": "无雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
           "concern": "无",
           "max_point": {
             "name": "白云河口",
-            "mm": 0.2
+            "mm": 0.3
           }
         },
         {
@@ -543,7 +543,7 @@
       },
       "rolling": {
         "24": 0.0,
-        "72": 0.2,
+        "72": 0.3,
         "120": 0.8
       }
     },
@@ -643,7 +643,7 @@
       },
       "rolling": {
         "24": 0.0,
-        "72": 0.2,
+        "72": 0.3,
         "120": 0.8
       }
     },
@@ -668,7 +668,7 @@
       },
       "rolling": {
         "24": 0.0,
-        "72": 0.2,
+        "72": 0.3,
         "120": 0.8
       }
     }
@@ -840,7 +840,7 @@
       },
       "rolling": {
         "24": 0.0,
-        "72": 0.2,
+        "72": 0.3,
         "120": 0.8
       }
     }
@@ -925,7 +925,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-28T03:04",
+    "fetched_at": "2026-12-28T04:00",
     "errors": [
       "从化: HTTP Error 403: Forbidden",
       "花都: HTTP Error 403: Forbidden",
@@ -938,7 +938,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-28T03:04",
+      "fetched_at": "2026-12-28T04:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -946,11 +946,11 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-28T03:04",
+      "fetched_at": "2026-12-28T04:00",
       "errors": []
     },
     "grid": {
-      "fetched_at": "2026-12-28T03:04",
+      "fetched_at": "2026-12-28T04:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
