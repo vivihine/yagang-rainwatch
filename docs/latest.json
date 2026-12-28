@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-29T05:00",
+  "run_time": "2026-12-29T06:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -41,7 +41,7 @@
           "mm": 0.4,
           "level": "小雨",
           "concern": "无",
-          "spread_mm": 0.4,
+          "spread_mm": 0.3,
           "max_point": {
             "name": "流溪河山庄",
             "mm": 0.4,
@@ -530,7 +530,7 @@
       "daily": {
         "2026-12-29": 0.0,
         "2026-12-30": 0.1,
-        "2026-12-31": 0.1,
+        "2026-12-31": 0.2,
         "2027-01-01": 0.0,
         "2027-01-02": 0.2
       },
@@ -747,7 +747,7 @@
         "2026-12-30": 0.0,
         "2026-12-31": 0.2,
         "2027-01-01": 0.0,
-        "2027-01-02": 0.1,
+        "2027-01-02": 0.0,
         "2027-01-03": 0.1,
         "2027-01-04": 0.4,
         "2027-01-05": 2.5,
@@ -925,7 +925,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-29T05:00",
+    "fetched_at": "2026-12-29T06:00",
     "errors": [
       "从化: HTTP Error 403: Forbidden",
       "花都: HTTP Error 403: Forbidden",
@@ -938,7 +938,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-29T05:00",
+      "fetched_at": "2026-12-29T06:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -946,11 +946,11 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-29T05:00",
+      "fetched_at": "2026-12-29T06:00",
       "errors": []
     },
     "grid": {
-      "fetched_at": "2026-12-29T05:00",
+      "fetched_at": "2026-12-29T06:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
