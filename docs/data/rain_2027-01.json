@@ -1,0 +1,28 @@
+{
+ "schema": "yagang-rain-v3",
+ "month": "2027-01",
+ "updated_at": "2027-01-01T00:00:50+08:00",
+ "run_time": "2027-01-01T00:00",
+ "timezone": "Asia/Shanghai",
+ "units": "mm",
+ "districts": [
+  "花都",
+  "白云",
+  "西南涌"
+ ],
+ "series": {
+  "花都": {
+   "source": "rainwatch 区级面雨量",
+   "day_definition": "08:00-次日08:00"
+  },
+  "白云": {
+   "source": "rainwatch 区级面雨量",
+   "day_definition": "08:00-次日08:00"
+  },
+  "西南涌": {
+   "source": "Open-Meteo 格点 23.24N, 113.15E",
+   "day_definition": "00:00-24:00"
+  }
+ },
+ "days": {}
+}
