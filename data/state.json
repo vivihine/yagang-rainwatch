@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-31T13:00",
+  "last_run": "2026-12-31T14:00",
   "daily_reports": {
     "2026-12-24": {
       "08": "2026-12-24T08:00",
@@ -105,8 +105,8 @@
       "official_level": null
     },
     "花都": {
-      "rolling24_mm": 0.2,
-      "rolling24_level": "小雨",
+      "rolling24_mm": 0.0,
+      "rolling24_level": "无雨",
       "day1_mm": 0.0,
       "day1_level": "无雨",
       "official_level": null
