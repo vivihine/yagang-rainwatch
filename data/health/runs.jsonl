@@ -1416,3 +1416,4 @@
 {"ts": "2026-12-31T16:44", "status": "ok", "push_kind": "none", "source_errors": {"openmeteo": 0, "qweather": 0, "chinawx": 3}}
 {"ts": "2026-12-31T17:00", "status": "ok", "push_kind": "none", "source_errors": {"openmeteo": 0, "qweather": 0, "chinawx": 3}}
 {"ts": "2026-12-31T18:00", "status": "ok", "push_kind": "none", "source_errors": {"openmeteo": 0, "qweather": 0, "chinawx": 3}}
+{"ts": "2026-12-31T19:00", "status": "ok", "push_kind": "daily", "source_errors": {"openmeteo": 0, "qweather": 0, "chinawx": 3}}
