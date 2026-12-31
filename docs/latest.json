@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-31T20:00",
+  "run_time": "2026-12-31T21:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -254,7 +254,7 @@
           "max_daily_level": "无雨",
           "concern": "无",
           "max_point": {
-            "name": "白坭墟",
+            "name": "大坳",
             "mm": 0.0
           }
         },
@@ -266,13 +266,13 @@
           "max_daily_level": "无雨",
           "concern": "无",
           "max_point": {
-            "name": "白坭墟",
+            "name": "大坳",
             "mm": 0.0
           }
         },
         {
           "hours": 120,
-          "mm": 0.2,
+          "mm": 0.1,
           "level": "无雨",
           "level_kind": "日均强度",
           "max_daily_level": "小雨",
@@ -569,7 +569,7 @@
       "rolling": {
         "24": 0.0,
         "72": 0.0,
-        "120": 0.2
+        "120": 0.1
       }
     },
     "HD-03": {
@@ -925,7 +925,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2026-12-31T20:00",
+    "fetched_at": "2026-12-31T21:00",
     "errors": [
       "从化: HTTP Error 403: Forbidden",
       "花都: HTTP Error 403: Forbidden",
@@ -938,7 +938,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2026-12-31T20:00",
+      "fetched_at": "2026-12-31T21:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -946,11 +946,11 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2026-12-31T20:00",
+      "fetched_at": "2026-12-31T21:00",
       "errors": []
     },
     "grid": {
-      "fetched_at": "2026-12-31T20:00",
+      "fetched_at": "2026-12-31T21:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
