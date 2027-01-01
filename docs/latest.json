@@ -1,5 +1,5 @@
 {
-  "run_time": "2027-01-01T17:00",
+  "run_time": "2027-01-01T19:00",
   "timezone": "Asia/Shanghai",
   "primary": "openmeteo",
   "primary_label": "Open-Meteo",
@@ -187,8 +187,8 @@
           "concern": "无",
           "spread_mm": 0.1,
           "max_point": {
-            "name": "白坭墟",
-            "mm": 0.1,
+            "name": "大坳",
+            "mm": 0.0,
             "level": "无雨"
           },
           "peer_mm": 0.0,
@@ -266,8 +266,8 @@
           "max_daily_level": "无雨",
           "concern": "无",
           "max_point": {
-            "name": "白坭墟",
-            "mm": 0.1
+            "name": "大坳",
+            "mm": 0.0
           }
         },
         {
@@ -279,7 +279,7 @@
           "concern": "无",
           "max_point": {
             "name": "白坭墟",
-            "mm": 0.2
+            "mm": 0.1
           }
         }
       ],
@@ -554,7 +554,7 @@
       "approx": false,
       "daily": {
         "2027-01-02": 0.0,
-        "2027-01-03": 0.1,
+        "2027-01-03": 0.0,
         "2027-01-04": 0.0,
         "2027-01-05": 0.0,
         "2027-01-06": 0.0
@@ -568,8 +568,8 @@
       },
       "rolling": {
         "24": 0.0,
-        "72": 0.1,
-        "120": 0.2
+        "72": 0.0,
+        "120": 0.1
       }
     },
     "HD-03": {
@@ -925,7 +925,7 @@
   "warnings": [],
   "chinawx": {
     "enabled": true,
-    "fetched_at": "2027-01-01T17:00",
+    "fetched_at": "2027-01-01T19:00",
     "errors": [
       "从化: HTTP Error 403: Forbidden",
       "花都: HTTP Error 403: Forbidden",
@@ -938,7 +938,7 @@
   "sources": {
     "primary": "openmeteo",
     "openmeteo": {
-      "fetched_at": "2027-01-01T17:00",
+      "fetched_at": "2027-01-01T19:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
@@ -946,11 +946,11 @@
       ]
     },
     "qweather": {
-      "fetched_at": "2027-01-01T17:00",
+      "fetched_at": "2027-01-01T19:00",
       "errors": []
     },
     "grid": {
-      "fetched_at": "2027-01-01T17:00",
+      "fetched_at": "2027-01-01T19:00",
       "models": [
         "ecmwf_ifs025",
         "gfs_seamless",
