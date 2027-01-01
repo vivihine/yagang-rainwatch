@@ -1,8 +1,8 @@
 {
  "schema": "yagang-rain-v3",
  "month": "2027-01",
- "updated_at": "2027-01-01T23:00:52+08:00",
- "run_time": "2027-01-01T23:00",
+ "updated_at": "2027-01-02T00:00:48+08:00",
+ "run_time": "2027-01-02T00:00",
  "timezone": "Asia/Shanghai",
  "units": "mm",
  "districts": [
@@ -24,5 +24,11 @@
    "day_definition": "00:00-24:00"
   }
  },
- "days": {}
+ "days": {
+  "2027-01-01": {
+   "花都": 0.0,
+   "白云": 0.0,
+   "西南涌": 0.0
+  }
+ }
 }
